@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import '../../l10n/app_localizations.dart';
 import '../../app/advanced_theme.dart';
 import '../../models/listing.dart';
 import '../../providers/favorites_provider.dart';
@@ -26,11 +27,35 @@ class FavoritesScreen extends StatefulWidget {
 class _FavoritesScreenState extends State<FavoritesScreen> {
   List<Listing> _favoriteListings = [];
   bool _isLoading = true;
+  List<String> _previousFavoriteIds = [];
 
   @override
   void initState() {
     super.initState();
     _loadFavorites();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Reload favorites when the provider changes
+    final favoritesProvider = Provider.of<FavoritesProvider?>(context);
+    if (favoritesProvider != null) {
+      final currentFavoriteIds = favoritesProvider.favorites;
+      // Check if favorites list has changed
+      if (!_listEquals(_previousFavoriteIds, currentFavoriteIds)) {
+        _previousFavoriteIds = List.from(currentFavoriteIds);
+        _loadFavorites();
+      }
+    }
+  }
+
+  bool _listEquals(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
   }
 
   Future<void> _loadFavorites() async {
@@ -67,11 +92,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget build(BuildContext context) {
     final authProvider = Provider.of<AuthProvider>(context);
     final favoritesProvider = Provider.of<FavoritesProvider?>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: DarYAdvancedColors.background,
       appBar: AppBar(
-        title: const Text('المفضلة'),
+        title: Text(l10n.favorites),
         backgroundColor: DarYAdvancedColors.primary,
         foregroundColor: Colors.white,
         actions: [
@@ -79,12 +105,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             IconButton(
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: () => _showClearAllConfirmation(),
-              tooltip: 'مسح الكل',
+              tooltip: l10n.clearAll,
             ),
         ],
       ),
       body: _isLoading
           ? ListView.builder(
+              physics: const ClampingScrollPhysics(), // Faster scrolling
+              cacheExtent: 500, // Cache more for smoother scrolling
               padding: const EdgeInsets.all(DarYSpacing.md),
               itemCount: 3,
               itemBuilder: (context, index) => const Padding(
@@ -97,23 +125,23 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.favorite_border_rounded,
                         size: 100,
                         color: DarYAdvancedColors.textTertiary,
                       ),
                       const SizedBox(height: DarYSpacing.lg),
-                      const Text(
-                        'لا توجد عقارات مفضلة',
-                        style: TextStyle(
+                      Text(
+                        l10n.noFavorites,
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: DarYSpacing.sm),
                       Text(
-                        'ابدأ بالبحث وإضافة عقارات إلى المفضلة',
-                        style: TextStyle(
+                        l10n.startAddingFavorites,
+                        style: const TextStyle(
                           color: DarYAdvancedColors.textSecondary,
                           fontSize: 14,
                         ),
@@ -124,7 +152,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           context.go('/');
                         },
                         icon: const Icon(Icons.search_rounded),
-                        label: const Text('تصفح العقارات'),
+                        label: Text(l10n.browseProperties),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: DarYAdvancedColors.primary,
                           foregroundColor: Colors.white,
@@ -140,11 +168,16 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               : RefreshIndicator(
                   onRefresh: _loadFavorites,
                   child: ListView.builder(
+                    physics: const ClampingScrollPhysics(), // Faster scrolling
+                    cacheExtent: 500, // Cache more for smoother scrolling
                     padding: const EdgeInsets.all(DarYSpacing.md),
                     itemCount: _favoriteListings.length,
                     itemBuilder: (context, index) {
                       final listing = _favoriteListings[index];
-                      return _buildFavoriteCard(listing, index, favoritesProvider);
+                      return RepaintBoundary(
+                        key: ValueKey('favorite_${listing.id}'),
+                        child: _buildFavoriteCard(listing, index, favoritesProvider),
+                      );
                     },
                   ),
                 ),
@@ -280,7 +313,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     const SizedBox(height: DarYSpacing.xs),
                     Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.location_on_rounded,
                           size: 16,
                           color: DarYAdvancedColors.textSecondary,
@@ -320,7 +353,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           ),
                           child: Text(
                             listing.type.displayName,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: DarYAdvancedColors.accent,
                               fontWeight: FontWeight.bold,
                               fontSize: 12,
@@ -357,7 +390,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           ),
         ),
       ),
-    ).animate().fadeIn(delay: (50 * index).ms).slideY(begin: 0.1, end: 0);
+    );
   }
 
   Widget _buildBadge(String label, Color color) {
@@ -399,7 +432,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           const SizedBox(width: 4),
           Text(
             text,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 12,
               color: DarYAdvancedColors.textSecondary,
             ),
@@ -420,11 +453,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     try {
       await favoritesProvider.removeFromFavorites(listing.id);
       if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('تم إزالة "${listing.title}" من المفضلة'),
+          content: Text('${l10n.removedFromFavorites}: "${listing.title}"'),
           action: SnackBarAction(
-            label: 'تراجع',
+            label: l10n.undo,
             onPressed: () async {
               await favoritesProvider.addToFavorites(listing.id);
               _loadFavorites();
@@ -438,22 +472,24 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         _favoriteListings.add(listing);
       });
       if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('حدث خطأ، حاول مرة أخرى')),
+        SnackBar(content: Text(l10n.errorOccurred)),
       );
     }
   }
 
   void _showClearAllConfirmation() {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('مسح جميع المفضلة'),
-        content: const Text('هل أنت متأكد من حذف جميع العقارات المفضلة؟'),
+        title: Text(l10n.clearAllFavorites),
+        content: Text(l10n.clearAllFavoritesConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('إلغاء'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -464,14 +500,15 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 _loadFavorites();
               }
               if (!mounted) return;
+              final l10n2 = AppLocalizations.of(context)!;
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('تم مسح جميع المفضلة')),
+                SnackBar(content: Text(l10n2.allFavoritesCleared)),
               );
             },
             style: TextButton.styleFrom(
               foregroundColor: DarYAdvancedColors.error,
             ),
-            child: const Text('مسح الكل'),
+            child: Text(l10n.clearAll),
           ),
         ],
       ),

@@ -133,7 +133,7 @@ class FloatingPropertyCard extends StatelessWidget {
                     if (listing.area != null)
                       Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.location_on_outlined,
                             size: 16,
                             color: DarYAdvancedColors.textSecondary,
@@ -306,7 +306,7 @@ class FloatingPropertyCard extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           text,
-          style: TextStyle(
+          style: const TextStyle(
             color: DarYAdvancedColors.textSecondary,
             fontSize: 13,
             fontWeight: FontWeight.w500,

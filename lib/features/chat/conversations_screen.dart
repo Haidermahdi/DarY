@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:intl/intl.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import '../../app/advanced_theme.dart';
 
 /// 💬 Conversations Screen
@@ -118,7 +116,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.chat_bubble_outline_rounded,
                         size: 100,
                         color: DarYAdvancedColors.textTertiary,
@@ -132,7 +130,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                         ),
                       ),
                       const SizedBox(height: DarYSpacing.sm),
-                      Text(
+                      const Text(
                         'ابدأ المحادثة مع أصحاب العقارات',
                         style: TextStyle(
                           color: DarYAdvancedColors.textSecondary,
@@ -157,11 +155,16 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                   ),
                 )
               : ListView.builder(
+                  physics: const ClampingScrollPhysics(), // Faster scrolling
+                  cacheExtent: 500, // Cache more for smoother scrolling
                   padding: const EdgeInsets.all(DarYSpacing.sm),
                   itemCount: _conversations.length,
                   itemBuilder: (context, index) {
                     final conversation = _conversations[index];
-                    return _buildConversationTile(conversation, index);
+                    return RepaintBoundary(
+                      key: ValueKey('conversation_${conversation.id}'),
+                      child: _buildConversationTile(conversation, index),
+                    );
                   },
                 ),
     );
@@ -339,7 +342,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
           ],
         ),
       ),
-    ).animate().fadeIn(delay: (50 * index).ms).slideX(begin: 0.1, end: 0);
+    );
   }
 }
 

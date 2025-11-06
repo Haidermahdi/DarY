@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../models/listing.dart';
 import '../../../repositories/listings_repo.dart';
-import '../../common/app_button.dart';
 import '../../common/app_text_field.dart';
 
 final listingsFiltersProvider = StateProvider<ListingsFilters?>((ref) => null);
@@ -96,7 +95,7 @@ class _FiltersSheetState extends ConsumerState<FiltersSheet> {
           ),
           const SizedBox(height: 24),
           DropdownButtonFormField<ListingType>(
-            value: _selectedType,
+            initialValue: _selectedType,
             decoration: const InputDecoration(
               labelText: 'النوع',
               prefixIcon: Icon(Icons.category_outlined),
@@ -115,7 +114,7 @@ class _FiltersSheetState extends ConsumerState<FiltersSheet> {
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<PropertyType>(
-            value: _selectedPropertyType,
+            initialValue: _selectedPropertyType,
             decoration: const InputDecoration(
               labelText: 'نوع العقار',
               prefixIcon: Icon(Icons.home_outlined),
@@ -153,8 +152,8 @@ class _FiltersSheetState extends ConsumerState<FiltersSheet> {
             max: 10000000,
             divisions: 100,
             labels: RangeLabels(
-              '${_priceMinController.text.isNotEmpty ? _priceMinController.text : "0"}',
-              '${_priceMaxController.text.isNotEmpty ? _priceMaxController.text : "10000000"}',
+              _priceMinController.text.isNotEmpty ? _priceMinController.text : "0",
+              _priceMaxController.text.isNotEmpty ? _priceMaxController.text : "10000000",
             ),
             onChanged: (values) {
               setState(() {
@@ -186,7 +185,7 @@ class _FiltersSheetState extends ConsumerState<FiltersSheet> {
           ),
           const SizedBox(height: 24),
           DropdownButtonFormField<int>(
-            value: _selectedBedrooms,
+            initialValue: _selectedBedrooms,
             decoration: const InputDecoration(
               labelText: 'عدد الغرف',
               prefixIcon: Icon(Icons.bed_outlined),

@@ -38,20 +38,25 @@ class RequestsScreen extends ConsumerWidget {
           final requests = snapshot.data ?? [];
 
           if (requests.isEmpty) {
-            return EmptyState(
+            return const EmptyState(
               message: 'لا توجد طلبات متاحة',
               icon: Icons.search_off,
             );
           }
 
           return ListView.builder(
+            physics: const ClampingScrollPhysics(), // Faster scrolling
+            cacheExtent: 500, // Cache more for smoother scrolling
             itemCount: requests.length,
             itemBuilder: (context, index) {
-              return RequestCard(
-                request: requests[index],
-                onTap: () {
-                  // Navigate to request details or chat
-                },
+              return RepaintBoundary(
+                key: ValueKey('request_${requests[index].id}'),
+                child: RequestCard(
+                  request: requests[index],
+                  onTap: () {
+                    // Navigate to request details or chat
+                  },
+                ),
               );
             },
           );

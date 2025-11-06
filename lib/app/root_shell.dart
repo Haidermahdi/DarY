@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../screens/world_class_home_screen.dart';
+import '../features/agencies/agencies_screen.dart';
 import '../features/profile/favorites_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../widgets/world_class_bottom_nav.dart';
@@ -21,6 +22,7 @@ class _RootShellState extends State<RootShell> {
 
   final List<Widget> _screens = const [
     WorldClassHomeScreen(),
+    AgenciesScreen(),
     FavoritesScreen(),
     ProfileScreen(),
   ];

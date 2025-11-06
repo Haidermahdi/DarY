@@ -113,7 +113,7 @@ class _NewRequestScreenState extends ConsumerState<NewRequestScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DropdownButtonFormField<RequestIntent>(
-                value: _selectedIntent,
+                initialValue: _selectedIntent,
                 decoration: const InputDecoration(labelText: 'النوع *'),
                 items: const [
                   DropdownMenuItem(value: RequestIntent.rent, child: Text('إيجار')),
@@ -123,7 +123,7 @@ class _NewRequestScreenState extends ConsumerState<NewRequestScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<PropertyType>(
-                value: _selectedPropertyType,
+                initialValue: _selectedPropertyType,
                 decoration: const InputDecoration(labelText: 'نوع العقار'),
                 items: const [
                   DropdownMenuItem(value: PropertyType.apartment, child: Text('شقة')),

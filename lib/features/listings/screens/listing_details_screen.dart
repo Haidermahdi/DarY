@@ -186,24 +186,22 @@ class ListingDetailsScreen extends ConsumerWidget {
                         AppButton(
                           text: 'مراسلة المالك',
                           onPressed: () async {
-                            if (currentUserId != null) {
-                              try {
-                                final thread = await chatRepo.getOrCreateThread(
-                                  listingId: listing.id,
-                                  participants: [currentUserId, listing.ownerId],
+                            try {
+                              final thread = await chatRepo.getOrCreateThread(
+                                listingId: listing.id,
+                                participants: [currentUserId, listing.ownerId],
+                              );
+                              if (context.mounted) {
+                                context.push('/chat/thread/${thread.id}');
+                              }
+                            } catch (e) {
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('خطأ: $e')),
                                 );
-                                if (context.mounted) {
-                                  context.push('/chat/thread/${thread.id}');
-                                }
-                              } catch (e) {
-                                if (context.mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('خطأ: $e')),
-                                  );
-                                }
                               }
                             }
-                          },
+                                                    },
                         ),
                       const SizedBox(height: 16),
                     ],

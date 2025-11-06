@@ -71,7 +71,7 @@ class _WorldClassSearchBarState extends State<WorldClassSearchBar> {
                       color: DarYAdvancedColors.primary.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.tune_rounded,
                       color: DarYAdvancedColors.primary,
                       size: 20,
@@ -101,7 +101,7 @@ class _WorldClassSearchBarState extends State<WorldClassSearchBar> {
                 ),
                 
                 // Location Icon
-                Icon(
+                const Icon(
                   Icons.location_on_rounded,
                   color: DarYAdvancedColors.primary,
                   size: 24,

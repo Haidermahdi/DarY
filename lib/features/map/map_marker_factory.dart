@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -191,7 +190,7 @@ class MapMarkerFactory {
   }
 
   static Future<BitmapDescriptor> _createClusterMarker(int count) async {
-    final size = 70.0;
+    const size = 70.0;
     final pictureRecorder = ui.PictureRecorder();
     final canvas = Canvas(pictureRecorder);
 
@@ -201,7 +200,7 @@ class MapMarkerFactory {
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
 
     canvas.drawCircle(
-      Offset(size / 2, size / 2 + 2),
+      const Offset(size / 2, size / 2 + 2),
       size / 2 - 5,
       shadowPaint,
     );
@@ -212,7 +211,7 @@ class MapMarkerFactory {
       ..style = PaintingStyle.fill;
 
     canvas.drawCircle(
-      Offset(size / 2, size / 2),
+      const Offset(size / 2, size / 2),
       size / 2 - 5,
       paint,
     );
@@ -224,7 +223,7 @@ class MapMarkerFactory {
       ..strokeWidth = 3;
 
     canvas.drawCircle(
-      Offset(size / 2, size / 2),
+      const Offset(size / 2, size / 2),
       size / 2 - 5,
       borderPaint,
     );

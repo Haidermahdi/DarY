@@ -5,7 +5,6 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../services/auth_service.dart';
-import '../../services/favorites_service.dart';
 import '../../services/firestore_service.dart';
 import '../../services/storage_service.dart' show FirebaseStorageService;
 import '../../features/chat/chat_service.dart';
@@ -76,9 +75,11 @@ Future<void> setupDependencyInjection() async {
     () => LocaleController(),
   );
 
-  // Initialize controllers
-  await getIt<ThemeController>().initialize();
-  await getIt<LocaleController>().initialize();
+  // Initialize controllers in parallel for faster startup
+  await Future.wait([
+    getIt<ThemeController>().initialize(),
+    getIt<LocaleController>().initialize(),
+  ]);
 }
 
 /// 🧹 Cleanup DI (for testing)

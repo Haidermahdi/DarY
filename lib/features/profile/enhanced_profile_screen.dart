@@ -124,7 +124,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
           ),
         ),
         background: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -158,7 +158,7 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen> {
                         ? CachedNetworkImageProvider(photoURL)
                         : null,
                     child: photoURL == null
-                        ? Icon(
+                        ? const Icon(
                             Icons.person,
                             size: 50,
                             color: DarYAdvancedColors.primary,

@@ -1,5 +1,6 @@
 /// 💥 Exception Classes
 /// Represents different types of exceptions
+library;
 
 class AppException implements Exception {
   final String message;
@@ -13,35 +14,35 @@ class AppException implements Exception {
 
 // Authentication Exceptions
 class AuthException extends AppException {
-  AuthException(String message, [String? code]) : super(message, code);
+  AuthException(super.message, [super.code]);
 }
 
 // Network Exceptions
 class NetworkException extends AppException {
-  NetworkException(String message) : super(message);
+  NetworkException(super.message);
 }
 
 class ServerException extends AppException {
-  ServerException(String message, [String? code]) : super(message, code);
+  ServerException(super.message, [super.code]);
 }
 
 // Cache Exceptions
 class CacheException extends AppException {
-  CacheException(String message) : super(message);
+  CacheException(super.message);
 }
 
 // Firestore Exceptions
 class FirestoreException extends AppException {
-  FirestoreException(String message, [String? code]) : super(message, code);
+  FirestoreException(super.message, [super.code]);
 }
 
 // Storage Exceptions
 class StorageException extends AppException {
-  StorageException(String message, [String? code]) : super(message, code);
+  StorageException(super.message, [super.code]);
 }
 
 // Validation Exceptions
 class ValidationException extends AppException {
-  ValidationException(String message) : super(message);
+  ValidationException(super.message);
 }
 

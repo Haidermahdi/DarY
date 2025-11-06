@@ -41,8 +41,8 @@ class _NewListingScreenState extends ConsumerState<NewListingScreen> {
   bool _hasPool = false;
   bool _hasSecurity = false;
   bool _hasElevator = false;
-  List<File> _selectedImages = [];
-  List<String> _amenities = [];
+  final List<File> _selectedImages = [];
+  final List<String> _amenities = [];
   bool _isLoading = false;
 
   final ImagePicker _picker = ImagePicker();
@@ -66,12 +66,10 @@ class _NewListingScreenState extends ConsumerState<NewListingScreen> {
 
   Future<void> _pickImages() async {
     final images = await _picker.pickMultiImage();
-    if (images != null) {
-      setState(() {
-        _selectedImages.addAll(images.map((file) => File(file.path)));
-      });
+    setState(() {
+      _selectedImages.addAll(images.map((file) => File(file.path)));
+    });
     }
-  }
 
   void _addAmenity() {
     final amenity = _amenityController.text.trim();
@@ -188,7 +186,7 @@ class _NewListingScreenState extends ConsumerState<NewListingScreen> {
             children: [
               // نوع الإعلان
               DropdownButtonFormField<ListingType>(
-                value: _selectedType,
+                initialValue: _selectedType,
                 decoration: const InputDecoration(
                   labelText: 'نوع الإعلان *',
                   border: OutlineInputBorder(),
@@ -204,7 +202,7 @@ class _NewListingScreenState extends ConsumerState<NewListingScreen> {
               
               // نوع العقار
               DropdownButtonFormField<PropertyType>(
-                value: _selectedPropertyType,
+                initialValue: _selectedPropertyType,
                 decoration: const InputDecoration(
                   labelText: 'نوع العقار *',
                   border: OutlineInputBorder(),

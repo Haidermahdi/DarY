@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:ui';
 import '../../app/advanced_theme.dart';
 import '../../models/listing.dart';
 
@@ -319,8 +318,8 @@ class _AdvancedFilterSheetState extends State<AdvancedFilterSheet> {
           activeColor: DarYAdvancedColors.primary,
           inactiveColor: DarYAdvancedColors.greyLight,
           labels: RangeLabels(
-            '${_filters.minArea?.toStringAsFixed(0) ?? '0'}',
-            '${_filters.maxArea?.toStringAsFixed(0) ?? '1000'}',
+            _filters.minArea?.toStringAsFixed(0) ?? '0',
+            _filters.maxArea?.toStringAsFixed(0) ?? '1000',
           ),
           onChanged: (values) {
             setState(() {

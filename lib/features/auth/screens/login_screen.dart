@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../common/app_button.dart';
 import '../../common/app_text_field.dart';
 import '../../../repositories/auth_repo.dart';
 import '../../../app/demo_credentials.dart';
@@ -43,7 +42,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         // تسجيل دخول ناجح مع البيانات الافتراضية
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
+            const SnackBar(
               content: Text('مرحباً بك! 👋'),
               backgroundColor: DarYColors.success,
             ),
@@ -61,10 +60,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             content: Text('خطأ في تسجيل الدخول\nجرب البيانات الافتراضية:\nuser@dary.app / 123456'),
             backgroundColor: DarYColors.error,
-            duration: const Duration(seconds: 4),
+            duration: Duration(seconds: 4),
           ),
         );
       }
@@ -87,10 +86,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _passwordController.text = DemoCredentials.defaultPassword;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
+      const SnackBar(
         content: Text('تم ملء البيانات الافتراضية ✓'),
         backgroundColor: DarYColors.info,
-        duration: const Duration(seconds: 2),
+        duration: Duration(seconds: 2),
       ),
     );
   }
@@ -184,7 +183,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.info_outline_rounded,
                             color: DarYColors.info,
                             size: 20,
@@ -220,7 +219,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         label: const Text('ملء تلقائي'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: DarYColors.info,
-                          side: BorderSide(color: DarYColors.info),
+                          side: const BorderSide(color: DarYColors.info),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 8,

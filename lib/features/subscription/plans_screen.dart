@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:go_router/go_router.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../app/advanced_theme.dart';
 import '../../providers/auth_provider.dart';
@@ -121,10 +120,10 @@ class _PlansScreenState extends State<PlansScreen> {
       
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             content: Text('✅ تم الاشتراك في الخطة بنجاح'),
             backgroundColor: DarYAdvancedColors.success,
-            duration: const Duration(seconds: 2),
+            duration: Duration(seconds: 2),
           ),
         );
       }
@@ -300,7 +299,7 @@ class _PlansScreenState extends State<PlansScreen> {
                                       padding: const EdgeInsets.only(bottom: DarYSpacing.sm),
                                       child: Row(
                                         children: [
-                                          Icon(
+                                          const Icon(
                                             Icons.check_circle,
                                             color: DarYAdvancedColors.success,
                                             size: 20,
@@ -391,7 +390,7 @@ class _PlansScreenState extends State<PlansScreen> {
                             child: Text(
                               isArabic ? 'الخطة الحالية' : 'Current Plan',
                               textAlign: TextAlign.center,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: DarYAdvancedColors.primary,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
@@ -430,7 +429,7 @@ class _PlansScreenState extends State<PlansScreen> {
           const SizedBox(width: 4),
           Text(
             label,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 12,
               color: DarYAdvancedColors.textSecondary,
             ),

@@ -4,9 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/auth/screens/professional_login_screen.dart';
 import '../features/auth/screens/phone_otp_screen.dart';
 import '../features/auth/screens/register_screen.dart';
-import '../features/home/home_screen.dart';
 import '../screens/world_class_splash_screen.dart';
-import '../screens/world_class_home_screen.dart';
 import 'root_shell.dart';
 import '../features/listings/screens/professional_listing_details_screen.dart';
 import '../features/listings/screens/new_listing_screen.dart';
@@ -23,6 +21,13 @@ import '../features/profile/my_chats_screen.dart';
 import '../features/profile/profile_edit_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/map/simple_map_screen.dart';
+import '../features/agencies/agencies_screen.dart';
+import '../features/agencies/agency_profile_screen.dart';
+import '../features/agencies/brokers_list_screen.dart';
+import '../features/compounds/compounds_list_screen.dart';
+import '../features/compounds/compound_profile_screen.dart';
+import '../features/market/market_screen.dart';
+import '../features/agencies/request_property_screen.dart';
 import '../repositories/auth_repo.dart';
 import '../screens/migration_screen.dart';
 import '../features/subscription/plans_screen.dart';
@@ -107,6 +112,114 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/home',
         builder: (context, state) => const RootShell(),
+      ),
+      // Agencies routes
+      GoRoute(
+        path: '/agencies',
+        pageBuilder: (context, state) {
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: const AgenciesScreen(),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+                child: child,
+              );
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/agencies/brokers',
+        pageBuilder: (context, state) {
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: const BrokersListScreen(),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+                child: child,
+              );
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/agencies/compounds',
+        pageBuilder: (context, state) {
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: const CompoundsListScreen(),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+                child: child,
+              );
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/agencies/compounds/:id',
+        pageBuilder: (context, state) {
+          final id = state.pathParameters['id']!;
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: CompoundProfileScreen(compoundId: id),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+                child: child,
+              );
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/agencies/market',
+        pageBuilder: (context, state) {
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: const MarketScreen(),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+                child: child,
+              );
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/agencies/request-property',
+        pageBuilder: (context, state) {
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: const RequestPropertyScreen(),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+                child: child,
+              );
+            },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/agencies/:id',
+        pageBuilder: (context, state) {
+          final id = state.pathParameters['id']!;
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: AgencyProfileScreen(agencyId: id),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(
+                opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+                child: child,
+              );
+            },
+          );
+        },
       ),
       GoRoute(
         path: '/listing/new',
@@ -361,7 +474,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                       const SizedBox(height: 24),
                       // App Name
                       Text(
-                        'دار Y',
+                        'داري',
                         style: theme.textTheme.displayMedium?.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,

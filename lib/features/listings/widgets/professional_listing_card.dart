@@ -101,7 +101,7 @@ class _ProfessionalListingCardState extends State<ProfessionalListingCard> {
                   // 📍 Location
                   Row(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.location_on_rounded,
                         size: 16,
                         color: DarYColors.primary,
@@ -236,7 +236,7 @@ class _ProfessionalListingCardState extends State<ProfessionalListingCard> {
                 fit: BoxFit.cover,
                 placeholder: (context, url) => Container(
                   color: DarYColors.greyLight,
-                  child: Center(
+                  child: const Center(
                     child: CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(
                         DarYColors.primary,
@@ -264,7 +264,7 @@ class _ProfessionalListingCardState extends State<ProfessionalListingCard> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.photo_library_rounded,
                     size: 14,
                     color: Colors.white,
@@ -322,15 +322,15 @@ class _ProfessionalListingCardState extends State<ProfessionalListingCard> {
   Widget _buildPlaceholderImage(ThemeData theme) {
     return Container(
       height: 220,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: DarYColors.greyLight,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.home_work_outlined,
               size: 64,
               color: DarYColors.grey,
@@ -417,7 +417,7 @@ class _ProfessionalListingCardState extends State<ProfessionalListingCard> {
           const SizedBox(width: 4),
           Text(
             label,
-            style: TextStyle(
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 10,
               fontWeight: FontWeight.bold,

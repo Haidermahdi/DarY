@@ -1,0 +1,504 @@
+{
+  "compounds": [
+    {
+      "id": "compound_basra_001",
+      "name_ar": "أبراج الفيحاء الذهبية",
+      "name_en": "Golden Al-Faiha Towers",
+      "company_id": "company_001",
+      "city": "البصرة",
+      "area_name": "حي الفيحاء",
+      "location": null,
+      "cover_image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800",
+      "gallery": [
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800",
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+      ],
+      "amenities": ["حمام سباحة", "صالة رياضية", "حديقة مركزية", "ملاعب أطفال", "أمن 24 ساعة", "مواقف تحت الأرض", "مصعد", "مولد كهرباء"],
+      "delivery_date": "2026-03-31T23:59:59Z",
+      "status": "under_construction",
+      "description": "مجمع سكني فاخر في قلب حي الفيحاء، يتميز بتصميم معماري حديث وخدمات متكاملة. يضم 3 أبراج سكنية بارتفاع 12 طابق مع إطلالات بانورامية على المدينة.",
+      "starting_price": 135000000,
+      "currency": "IQD",
+      "min_area": 120,
+      "max_area": 380,
+      "min_bedrooms": 2,
+      "max_bedrooms": 5,
+      "min_bathrooms": 2,
+      "max_bathrooms": 5,
+      "units": [
+        {
+          "type": "apartment",
+          "category": "A",
+          "area": 200,
+          "bedrooms": 4,
+          "bathrooms": 3,
+          "price": 220000000,
+          "description": "شقة فئة A - الطوابق العليا (9-12) مع إطلالة بانورامية 360 درجة على المدينة، تشطيبات سوبر ديلوكس، 3 شرفات واسعة",
+          "floor": "9-12",
+          "features": ["إطلالة بانورامية كاملة", "3 شرفات", "تشطيبات إيطالية", "مطبخ أمريكي مجهز", "غرفة خادمة", "نظام منزل ذكي"]
+        },
+        {
+          "type": "apartment",
+          "category": "B",
+          "area": 165,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "price": 170000000,
+          "description": "شقة فئة B - الطوابق الوسطى (5-8) إطلالة جيدة، تشطيبات ممتازة، شرفتين",
+          "floor": "5-8",
+          "features": ["إطلالة جيدة", "شرفتين", "تشطيبات ممتازة", "مطبخ مجهز", "مكيفات سبليت"]
+        },
+        {
+          "type": "apartment",
+          "category": "C",
+          "area": 135,
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "price": 135000000,
+          "description": "شقة فئة C - الطوابق السفلى (1-4) اقتصادية ومثالية للعائلات الصغيرة أو الاستثمار",
+          "floor": "1-4",
+          "features": ["سعر تنافسي", "مساحة عملية", "قريبة من الخدمات", "تشطيبات جيدة"]
+        },
+        {
+          "type": "villa",
+          "category": "A",
+          "area": 380,
+          "bedrooms": 5,
+          "bathrooms": 5,
+          "price": 450000000,
+          "description": "فيلا فئة A - فيلا مستقلة بطابقين مع حديقة خاصة 150م² ومسبح خاص، تصميم معماري فاخر",
+          "floor": "أرضي + أول + سطح",
+          "features": ["حديقة خاصة 150م²", "مسبح خاص 6×4م", "موقف 3 سيارات", "مصعد خاص", "غرفة سائق", "تراس على السطح"]
+        },
+        {
+          "type": "villa",
+          "category": "B",
+          "area": 320,
+          "bedrooms": 5,
+          "bathrooms": 4,
+          "price": 360000000,
+          "description": "فيلا فئة B - فيلا بطابقين مع حديقة 100م²، تشطيبات فاخرة",
+          "floor": "أرضي + أول",
+          "features": ["حديقة 100م²", "موقف سيارتين", "تشطيبات فاخرة", "مطبخ كبير"]
+        }
+      ],
+      "payment_plans": [
+        {
+          "name": "الخطة الميسرة - 5 سنوات",
+          "down_payment": 15,
+          "installments": 60,
+          "description": "دفعة أولى 15% فقط - الباقي على 60 شهر بدون فوائد - مناسبة للراتب الشهري"
+        },
+        {
+          "name": "الخطة المتوازنة - 3 سنوات",
+          "down_payment": 30,
+          "installments": 36,
+          "description": "دفعة أولى 30% - الباقي على 36 شهر مع خصم 3% على الإجمالي"
+        },
+        {
+          "name": "خطة التملك السريع - سنتين",
+          "down_payment": 50,
+          "installments": 24,
+          "description": "دفعة أولى 50% - الباقي على 24 شهر مع خصم 5%"
+        },
+        {
+          "name": "الدفع الكامل",
+          "down_payment": 100,
+          "installments": 0,
+          "description": "خصم 8% عند الدفع الكامل فوراً - توفير فوري"
+        }
+      ],
+      "created_at": "2024-10-01T10:00:00Z",
+      "updated_at": "2024-11-06T14:00:00Z"
+    },
+    {
+      "id": "compound_basra_002",
+      "name_ar": "ريف شط العرب السكني",
+      "name_en": "Shatt Al-Arab Reef Resort",
+      "company_id": "company_002",
+      "city": "البصرة",
+      "area_name": "المعقل - كورنيش شط العرب",
+      "location": null,
+      "cover_image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800"
+      ],
+      "amenities": ["إطلالة على النهر", "كورنيش خاص", "حمام سباحة", "نادي صحي", "مطاعم", "أمن متطور", "مواقف مظللة", "حديقة"],
+      "delivery_date": "2027-06-30T23:59:59Z",
+      "status": "under_construction",
+      "description": "مجمع سكني فريد من نوعه على ضفاف شط العرب مباشرة، يوفر حياة راقية مع إطلالات نهرية خلابة. مشروع متكامل يجمع بين الرفاهية والطبيعة.",
+      "starting_price": 250000000,
+      "currency": "IQD",
+      "min_area": 180,
+      "max_area": 500,
+      "min_bedrooms": 3,
+      "max_bedrooms": 6,
+      "min_bathrooms": 3,
+      "max_bathrooms": 6,
+      "units": [
+        {
+          "type": "apartment",
+          "category": "A",
+          "area": 250,
+          "bedrooms": 4,
+          "bathrooms": 4,
+          "price": 350000000,
+          "description": "شقة فئة A - إطلالة نهرية مباشرة، شرفات واسعة على النهر، تشطيبات VIP مع أثاث مودرن",
+          "floor": "5-8",
+          "features": ["إطلالة نهرية مباشرة", "4 شرفات واسعة", "أثاث فاخر مدمج", "نظام أمن ذكي", "جاكوزي", "تكييف مركزي VRV"]
+        },
+        {
+          "type": "apartment",
+          "category": "B",
+          "area": 200,
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "price": 280000000,
+          "description": "شقة فئة B - إطلالة جانبية على النهر، تشطيبات راقية، شرفتين",
+          "floor": "2-4",
+          "features": ["إطلالة جانبية على النهر", "شرفتين", "تشطيبات راقية", "مطبخ مجهز بالكامل"]
+        },
+        {
+          "type": "apartment",
+          "category": "C",
+          "area": 180,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "price": 250000000,
+          "description": "شقة فئة C - إطلالة على الحديقة المركزية، مناسبة للعائلات المتوسطة",
+          "floor": "1",
+          "features": ["إطلالة على الحديقة", "موقع هادئ", "سعر مناسب", "قريبة من الخدمات"]
+        },
+        {
+          "type": "villa",
+          "category": "A",
+          "area": 500,
+          "bedrooms": 6,
+          "bathrooms": 6,
+          "price": 750000000,
+          "description": "فيلا فئة A - على النهر مباشرة مع حديقة 250م² ومرسى قوارب خاص، قصر صغير بكل المعاني",
+          "floor": "أرضي + أول + سطح مع حديقة سطح",
+          "features": ["واجهة نهرية 25م", "حديقة 250م²", "مرسى قوارب خاص", "مسبح infinity", "مصعد بانورامي", "غرفة سينما", "4 مواقف سيارات"]
+        }
+      ],
+      "payment_plans": [
+        {
+          "name": "خطة الأحلام - 7 سنوات",
+          "down_payment": 10,
+          "installments": 84,
+          "description": "دفعة أولى 10% فقط - الأقل في السوق - والباقي على 84 شهر"
+        },
+        {
+          "name": "الخطة المرنة - 5 سنوات",
+          "down_payment": 20,
+          "installments": 60,
+          "description": "دفعة أولى 20% - الباقي على 60 شهر مع خصم 2%"
+        },
+        {
+          "name": "خطة 3 سنوات",
+          "down_payment": 35,
+          "installments": 36,
+          "description": "دفعة أولى 35% - الباقي على 36 شهر مع خصم 4%"
+        }
+      ],
+      "created_at": "2024-09-15T09:00:00Z",
+      "updated_at": "2024-11-06T16:30:00Z"
+    },
+    {
+      "id": "compound_basra_003",
+      "name_ar": "حدائق الجزائر المميزة",
+      "name_en": "Distinguished Al-Jazaer Gardens",
+      "company_id": "company_003",
+      "city": "البصرة",
+      "area_name": "حي الجزائر",
+      "location": null,
+      "cover_image": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800",
+      "gallery": [
+        "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800",
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800"
+      ],
+      "amenities": ["حدائق واسعة", "ملاعب أطفال", "مسجد", "أمن 24 ساعة", "مواقف سيارات", "صالة رياضية"],
+      "delivery_date": "2025-09-30T23:59:59Z",
+      "status": "completed",
+      "description": "مجمع سكني مكتمل وجاهز للسكن فوراً! موقع هادئ وراقي في قلب حي الجزائر، مثالي للعائلات التي تبحث عن الاستقرار والراحة.",
+      "starting_price": 110000000,
+      "currency": "IQD",
+      "min_area": 115,
+      "max_area": 280,
+      "min_bedrooms": 2,
+      "max_bedrooms": 4,
+      "min_bathrooms": 2,
+      "max_bathrooms": 4,
+      "units": [
+        {
+          "type": "apartment",
+          "category": "A",
+          "area": 180,
+          "bedrooms": 4,
+          "bathrooms": 3,
+          "price": 175000000,
+          "description": "شقة فئة A - جاهزة للسكن فوراً، طابق ثالث، إطلالة على الحديقة المركزية، تشطيبات حديثة",
+          "floor": "3",
+          "features": ["جاهزة فوراً", "إطلالة على الحديقة", "تشطيبات حديثة", "مطبخ مجهز", "مصعد سريع"]
+        },
+        {
+          "type": "apartment",
+          "category": "B",
+          "area": 150,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "price": 140000000,
+          "description": "شقة فئة B - جاهزة للسكن، الطابق الثاني، مناسبة للعائلات المتوسطة",
+          "floor": "2",
+          "features": ["جاهزة للسكن", "موقع ممتاز", "قريبة من الخدمات", "تشطيبات جيدة"]
+        },
+        {
+          "type": "apartment",
+          "category": "C",
+          "area": 120,
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "price": 110000000,
+          "description": "شقة فئة C - اقتصادية وجاهزة، مثالية للعرسان أو الاستثمار، الطابق الأول",
+          "floor": "1",
+          "features": ["السعر الأفضل", "جاهزة فوراً", "مناسبة للعرسان", "استثمار مضمون"]
+        },
+        {
+          "type": "apartment",
+          "category": "A",
+          "area": 200,
+          "bedrooms": 4,
+          "bathrooms": 4,
+          "price": 190000000,
+          "description": "شقة فئة A - بنتهاوس في الطابق الأخير مع تراس خاص 40م²",
+          "floor": "5 - بنتهاوس",
+          "features": ["بنتهاوس حصري", "تراس خاص 40م²", "إطلالة 360 درجة", "خصوصية تامة"]
+        }
+      ],
+      "payment_plans": [
+        {
+          "name": "الدفع الفوري - خصم خاص",
+          "down_payment": 100,
+          "installments": 0,
+          "description": "خصم 7% للدفع الكامل - جاهزة للسكن فوراً - لا انتظار!"
+        },
+        {
+          "name": "خطة سنتين",
+          "down_payment": 40,
+          "installments": 24,
+          "description": "دفعة أولى 40% - الباقي على 24 شهر - استلم فوراً"
+        },
+        {
+          "name": "خطة 3 سنوات",
+          "down_payment": 30,
+          "installments": 36,
+          "description": "دفعة أولى 30% - الباقي على 36 شهر"
+        }
+      ],
+      "created_at": "2024-08-10T08:00:00Z",
+      "updated_at": "2024-11-06T10:15:00Z"
+    },
+    {
+      "id": "compound_basra_004",
+      "name_ar": "مجمع العشار التجاري السكني",
+      "name_en": "Al-Ashar Mixed-Use Complex",
+      "company_id": "company_004",
+      "city": "البصرة",
+      "area_name": "العشار - قلب المدينة",
+      "location": null,
+      "cover_image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800",
+        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800"
+      ],
+      "amenities": ["مركز تسوق", "حمام سباحة", "صالة رياضية", "أمن متطور", "مواقف ذكية", "مطاعم", "حديقة"],
+      "delivery_date": "2026-12-31T23:59:59Z",
+      "status": "under_construction",
+      "description": "مشروع متكامل في قلب العشار التجاري! يجمع بين السكن الفاخر والمحلات التجارية والخدمات المتنوعة. موقع استثنائي بجوار كل شيء.",
+      "starting_price": 160000000,
+      "currency": "IQD",
+      "min_area": 140,
+      "max_area": 320,
+      "min_bedrooms": 2,
+      "max_bedrooms": 5,
+      "min_bathrooms": 2,
+      "max_bathrooms": 4,
+      "units": [
+        {
+          "type": "apartment",
+          "category": "A",
+          "area": 190,
+          "bedrooms": 3,
+          "bathrooms": 3,
+          "price": 220000000,
+          "description": "شقة فئة A - في قلب العشار، الطوابق العليا، إطلالة على المدينة النابضة بالحياة، تشطيبات ذكية",
+          "floor": "8-12",
+          "features": ["موقع استراتيجي", "إطلالة مميزة", "منزل ذكي", "قريبة من كل شيء", "مطبخ مجهز بالكامل"]
+        },
+        {
+          "type": "apartment",
+          "category": "B",
+          "area": 165,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "price": 180000000,
+          "description": "شقة فئة B - موقع حيوي، الطوابق الوسطى، تشطيبات ممتازة",
+          "floor": "4-7",
+          "features": ["موقع حيوي", "قريبة من المحلات", "تشطيبات ممتازة", "استثمار مضمون"]
+        },
+        {
+          "type": "apartment",
+          "category": "C",
+          "area": 140,
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "price": 160000000,
+          "description": "شقة فئة C - مثالية للاستثمار، موقع تجاري مميز، سهولة التأجير",
+          "floor": "1-3",
+          "features": ["استثمار مربح", "سهل التأجير", "موقع تجاري", "سعر مناسب"]
+        },
+        {
+          "type": "villa",
+          "category": "A",
+          "area": 320,
+          "bedrooms": 5,
+          "bathrooms": 4,
+          "price": 420000000,
+          "description": "فيلا فئة A - بنتهاوس دوبلكس في الطوابق العليا مع تراس ضخم 100م²، حياة فاخرة في قلب المدينة",
+          "floor": "13-14 دوبلكس",
+          "features": ["بنتهاوس دوبلكس", "تراس 100م²", "إطلالة 360", "مصعد خاص", "جاكوزي خارجي"]
+        }
+      ],
+      "payment_plans": [
+        {
+          "name": "خطة المستثمرين - 6 سنوات",
+          "down_payment": 15,
+          "installments": 72,
+          "description": "خطة خاصة للمستثمرين - دفعة أولى 15% والباقي على 72 شهر - عائد استثماري مضمون"
+        },
+        {
+          "name": "الخطة المتوسطة - 4 سنوات",
+          "down_payment": 25,
+          "installments": 48,
+          "description": "دفعة أولى 25% - الباقي على 48 شهر مع خصم 3%"
+        },
+        {
+          "name": "خطة التملك السريع",
+          "down_payment": 50,
+          "installments": 18,
+          "description": "دفعة أولى 50% - الباقي على 18 شهر مع خصم 6%"
+        }
+      ],
+      "created_at": "2024-10-05T11:30:00Z",
+      "updated_at": "2024-11-06T09:00:00Z"
+    },
+    {
+      "id": "compound_basra_005",
+      "name_ar": "قرية الزبير الخضراء",
+      "name_en": "Al-Zubair Green Village",
+      "company_id": "company_005",
+      "city": "البصرة",
+      "area_name": "مدينة الزبير",
+      "location": null,
+      "cover_image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+      "gallery": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800"
+      ],
+      "amenities": ["حدائق خضراء", "ملاعب رياضية", "مسجد", "مدارس قريبة", "أمن 24 ساعة", "مواقف واسعة"],
+      "delivery_date": "2026-06-30T23:59:59Z",
+      "status": "under_construction",
+      "description": "قرية سكنية هادئة في مدينة الزبير، مثالية للعائلات التي تبحث عن الهدوء والطبيعة بعيداً عن صخب المدينة. أسعار اقتصادية ومساحات واسعة.",
+      "starting_price": 95000000,
+      "currency": "IQD",
+      "min_area": 110,
+      "max_area": 300,
+      "min_bedrooms": 2,
+      "max_bedrooms": 5,
+      "min_bathrooms": 2,
+      "max_bathrooms": 4,
+      "units": [
+        {
+          "type": "apartment",
+          "category": "A",
+          "area": 160,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "price": 135000000,
+          "description": "شقة فئة A - مساحة واسعة، تشطيبات حديثة، موقع هادئ محاط بالخضرة",
+          "floor": "2-3",
+          "features": ["مساحة واسعة", "محاط بالخضرة", "موقع هادئ", "مثالي للعائلات"]
+        },
+        {
+          "type": "apartment",
+          "category": "B",
+          "area": 130,
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "price": 110000000,
+          "description": "شقة فئة B - اقتصادية ومريحة، مناسبة للعائلات الصغيرة",
+          "floor": "1",
+          "features": ["سعر اقتصادي", "مريحة", "قريبة من المدارس", "بيئة آمنة"]
+        },
+        {
+          "type": "apartment",
+          "category": "C",
+          "area": 110,
+          "bedrooms": 2,
+          "bathrooms": 2,
+          "price": 95000000,
+          "description": "شقة فئة C - الأقل سعراً في السوق، مثالية للبدء أو الاستثمار",
+          "floor": "أرضي",
+          "features": ["أقل الأسعار", "استثمار ممتاز", "مناسبة للبدء", "عائد إيجاري جيد"]
+        },
+        {
+          "type": "villa",
+          "category": "B",
+          "area": 280,
+          "bedrooms": 5,
+          "bathrooms": 4,
+          "price": 280000000,
+          "description": "فيلا فئة B - دور أرضي + أول مع حديقة واسعة 200م²، مثالية للعائلات الكبيرة",
+          "floor": "أرضي + أول",
+          "features": ["حديقة واسعة 200م²", "مساحات كبيرة", "خصوصية عالية", "موقف 3 سيارات"]
+        },
+        {
+          "type": "villa",
+          "category": "A",
+          "area": 300,
+          "bedrooms": 5,
+          "bathrooms": 4,
+          "price": 320000000,
+          "description": "فيلا فئة A - فيلا زاوية مع حديقة 250م² وتصميم فاخر",
+          "floor": "أرضي + أول",
+          "features": ["فيلا زاوية", "حديقة 250م²", "تصميم فاخر", "إطلالة مفتوحة"]
+        }
+      ],
+      "payment_plans": [
+        {
+          "name": "خطة الأسر - 5 سنوات",
+          "down_payment": 20,
+          "installments": 60,
+          "description": "خطة مصممة للأسر - دفعة أولى 20% والباقي على 60 شهر"
+        },
+        {
+          "name": "خطة 3 سنوات",
+          "down_payment": 35,
+          "installments": 36,
+          "description": "دفعة أولى 35% - الباقي على 36 شهر مع خصم 4%"
+        },
+        {
+          "name": "الدفع الكامل",
+          "down_payment": 100,
+          "installments": 0,
+          "description": "خصم 10% للدفع الكامل - أعلى خصم متاح!"
+        }
+      ],
+      "created_at": "2024-09-20T07:00:00Z",
+      "updated_at": "2024-11-06T13:45:00Z"
+    }
+  ]
+}

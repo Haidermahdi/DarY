@@ -14,8 +14,7 @@ abstract class Failure extends Equatable {
 
 // Authentication Failures
 class AuthFailure extends Failure {
-  const AuthFailure([String message = 'خطأ في المصادقة'])
-      : super(message);
+  const AuthFailure([super.message = 'خطأ في المصادقة']);
 }
 
 class InvalidCredentialsFailure extends AuthFailure {
@@ -40,13 +39,11 @@ class WeakPasswordFailure extends AuthFailure {
 
 // Network Failures
 class NetworkFailure extends Failure {
-  const NetworkFailure([String message = 'خطأ في الاتصال بالإنترنت'])
-      : super(message);
+  const NetworkFailure([super.message = 'خطأ في الاتصال بالإنترنت']);
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure([String message = 'خطأ في الخادم'])
-      : super(message);
+  const ServerFailure([super.message = 'خطأ في الخادم']);
 }
 
 class TimeoutFailure extends Failure {
@@ -56,24 +53,20 @@ class TimeoutFailure extends Failure {
 
 // Data Failures
 class CacheFailure extends Failure {
-  const CacheFailure([String message = 'خطأ في قراءة البيانات المحفوظة'])
-      : super(message);
+  const CacheFailure([super.message = 'خطأ في قراءة البيانات المحفوظة']);
 }
 
 class NotFoundFailure extends Failure {
-  const NotFoundFailure([String message = 'البيانات غير موجودة'])
-      : super(message);
+  const NotFoundFailure([super.message = 'البيانات غير موجودة']);
 }
 
 class ValidationFailure extends Failure {
-  const ValidationFailure([String message = 'خطأ في التحقق من البيانات'])
-      : super(message);
+  const ValidationFailure([super.message = 'خطأ في التحقق من البيانات']);
 }
 
 // Permission Failures
 class PermissionDeniedFailure extends Failure {
-  const PermissionDeniedFailure([String message = 'تم رفض الإذن'])
-      : super(message);
+  const PermissionDeniedFailure([super.message = 'تم رفض الإذن']);
 }
 
 class UnauthorizedFailure extends Failure {
@@ -83,8 +76,7 @@ class UnauthorizedFailure extends Failure {
 
 // Storage Failures
 class StorageFailure extends Failure {
-  const StorageFailure([String message = 'خطأ في التخزين'])
-      : super(message);
+  const StorageFailure([super.message = 'خطأ في التخزين']);
 }
 
 class UploadFailure extends StorageFailure {
@@ -99,7 +91,6 @@ class DownloadFailure extends StorageFailure {
 
 // Unknown Failure
 class UnknownFailure extends Failure {
-  const UnknownFailure([String message = 'حدث خطأ غير متوقع'])
-      : super(message);
+  const UnknownFailure([super.message = 'حدث خطأ غير متوقع']);
 }
 

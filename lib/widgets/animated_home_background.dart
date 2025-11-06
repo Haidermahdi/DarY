@@ -24,26 +24,26 @@ class _AnimatedHomeBackgroundState extends State<AnimatedHomeBackground>
   void initState() {
     super.initState();
 
-    // Gradient animation (slow, continuous)
+    // Slower gradient animation for better performance
     _gradientController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 10),
+      duration: const Duration(seconds: 15), // Slower = less CPU
     )..repeat(reverse: true);
 
-    // Shape animations (different speeds for depth)
+    // Shape animations (slower for better performance)
     _shape1Controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 20),
+      duration: const Duration(seconds: 30), // Slower
     )..repeat(reverse: true);
 
     _shape2Controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 15),
+      duration: const Duration(seconds: 25), // Slower
     )..repeat(reverse: true);
 
     _shape3Controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 25),
+      duration: const Duration(seconds: 35), // Slower
     )..repeat(reverse: true);
   }
 

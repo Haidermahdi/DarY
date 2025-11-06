@@ -1,5 +1,6 @@
 /// ✅ Input Validators
 /// Common validation utilities
+library;
 
 class Validators {
   // Email validation

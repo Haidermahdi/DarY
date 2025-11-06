@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/listing.dart';
-import '../repositories/listings_repo.dart';
 import '../services/firestore_service.dart';
 
 class Seeder {

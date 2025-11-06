@@ -66,7 +66,7 @@ class ChatRepo {
         .snapshots()
         .map((snapshot) {
       return snapshot.docs.map((doc) {
-        final data = doc.data() as Map<String, dynamic>;
+        final data = doc.data();
         return Thread.fromJson({...data, 'id': doc.id});
       }).toList();
     });
@@ -81,7 +81,7 @@ class ChatRepo {
         .snapshots()
         .map((snapshot) {
       return snapshot.docs.map((doc) {
-        final data = doc.data() as Map<String, dynamic>;
+        final data = doc.data();
         return Message.fromJson({...data, 'id': doc.id});
       }).toList();
     });

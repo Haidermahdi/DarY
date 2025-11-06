@@ -5,6 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl/intl.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../models/listing.dart';
 import '../app/advanced_theme.dart';
 import '../providers/favorites_provider.dart';
@@ -102,7 +103,7 @@ class _WorldClassPropertyCardState extends State<WorldClassPropertyCard> {
                         // Location
                         Row(
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.location_on_rounded,
                               size: 16,
                               color: DarYAdvancedColors.textSecondary,
@@ -200,6 +201,8 @@ class _WorldClassPropertyCardState extends State<WorldClassPropertyCard> {
                   imageUrl: thumbnailUrl,
                   fit: BoxFit.cover,
                   width: double.infinity,
+                  memCacheWidth: 720, // 2x for better quality on high-DPI screens
+                  memCacheHeight: 440,
                   placeholder: (context, url) => Shimmer.fromColors(
                     baseColor: DarYAdvancedColors.surfaceVariant,
                     highlightColor: Colors.white.withOpacity(0.5),
@@ -217,8 +220,12 @@ class _WorldClassPropertyCardState extends State<WorldClassPropertyCard> {
                 viewportFraction: 1.0,
                 autoPlay: images.length > 1,
                 autoPlayInterval: const Duration(seconds: 5),
+                autoPlayCurve: Curves.easeInOut, // Smoother animation
+                enableInfiniteScroll: images.length > 2, // Only if multiple images
                 onPageChanged: (index, reason) {
-                  setState(() => _currentImageIndex = index);
+                  if (mounted) {
+                    setState(() => _currentImageIndex = index);
+                  }
                 },
               ),
             ),
@@ -274,9 +281,9 @@ class _WorldClassPropertyCardState extends State<WorldClassPropertyCard> {
                   } catch (e) {
                     if (!mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('حدث خطأ، حاول مرة أخرى'),
-                        duration: Duration(seconds: 2),
+                      SnackBar(
+                        content: Text(AppLocalizations.of(context)!.errorOccurred),
+                        duration: const Duration(seconds: 2),
                       ),
                     );
                   }
@@ -315,9 +322,9 @@ class _WorldClassPropertyCardState extends State<WorldClassPropertyCard> {
   Widget _buildPlaceholderImage() {
     return Container(
       height: 220,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: DarYAdvancedColors.surfaceVariant,
-        borderRadius: const BorderRadius.vertical(
+        borderRadius: BorderRadius.vertical(
           top: Radius.circular(DarYRadius.xl),
         ),
       ),
@@ -432,7 +439,7 @@ class _WorldClassPropertyCardState extends State<WorldClassPropertyCard> {
         const SizedBox(width: 4),
         Text(
           value,
-          style: TextStyle(
+          style: const TextStyle(
             fontWeight: FontWeight.bold,
             color: DarYAdvancedColors.textPrimary,
           ),
@@ -440,7 +447,7 @@ class _WorldClassPropertyCardState extends State<WorldClassPropertyCard> {
         const SizedBox(width: 2),
         Text(
           label,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 12,
             color: DarYAdvancedColors.textTertiary,
           ),

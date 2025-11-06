@@ -5,8 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../app/advanced_theme.dart';
-import '../../app/seeder.dart';
-import '../../services/firestore_service.dart';
 
 /// ⚙️ Settings Screen
 /// Comprehensive settings with Theme, Language, Notifications, etc.
@@ -50,12 +48,6 @@ class SettingsScreen extends StatelessWidget {
           // Account Section
           _buildSectionHeader('الحساب', Icons.account_circle_outlined),
           _buildAccountOptions(context),
-          
-          const Divider(height: DarYSpacing.xl),
-          
-          // Data Management Section
-          _buildSectionHeader('إدارة البيانات', Icons.storage),
-          _buildDataManagementOptions(context),
           
           const SizedBox(height: DarYSpacing.xl),
           
@@ -374,7 +366,7 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
       value: value,
-      activeColor: DarYAdvancedColors.primary,
+      activeThumbColor: DarYAdvancedColors.primary,
       onChanged: onChanged,
     );
   }
@@ -463,234 +455,29 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDataManagementOptions(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: DarYSpacing.md),
-      decoration: BoxDecoration(
-        color: DarYAdvancedColors.surface,
-        borderRadius: BorderRadius.circular(DarYRadius.lg),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: DarYSpacing.lg,
-              vertical: DarYSpacing.xs,
-            ),
-            leading: Container(
-              padding: const EdgeInsets.all(DarYSpacing.sm),
-              decoration: BoxDecoration(
-                color: DarYAdvancedColors.primary.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(DarYRadius.md),
-              ),
-              child: const Icon(Icons.cloud_upload, color: DarYAdvancedColors.primary),
-            ),
-            title: const Text(
-              'استيراد البيانات التجريبية',
-              style: TextStyle(
-                color: DarYAdvancedColors.textDark,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            subtitle: const Text(
-              'استيراد العقارات التجريبية من ملف JSON إلى Firestore',
-              style: TextStyle(
-                fontSize: 12,
-                color: DarYAdvancedColors.textSecondary,
-              ),
-            ),
-            trailing: const Icon(Icons.chevron_left, color: DarYAdvancedColors.textSecondary),
-            onTap: () => _handleImportData(context),
-          ),
-          const Divider(height: 1, indent: DarYSpacing.lg, endIndent: DarYSpacing.lg),
-          ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: DarYSpacing.lg,
-              vertical: DarYSpacing.xs,
-            ),
-            leading: Container(
-              padding: const EdgeInsets.all(DarYSpacing.sm),
-              decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(DarYRadius.md),
-              ),
-              child: const Icon(Icons.delete_outline, color: Colors.red),
-            ),
-            title: const Text(
-              'حذف جميع العقارات',
-              style: TextStyle(
-                color: Colors.red,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            subtitle: const Text(
-              'حذف جميع العقارات من قاعدة البيانات',
-              style: TextStyle(
-                fontSize: 12,
-                color: DarYAdvancedColors.textSecondary,
-              ),
-            ),
-            trailing: const Icon(Icons.chevron_left, color: Colors.red),
-            onTap: () => _handleClearData(context),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _handleImportData(BuildContext context) async {
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('استيراد البيانات'),
-        content: const Text('هل تريد استيراد العقارات التجريبية إلى Firestore؟'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('إلغاء'),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: DarYAdvancedColors.primary,
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('استيراد'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirm == true && context.mounted) {
-      try {
-        showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => const Center(
-            child: CircularProgressIndicator(),
-          ),
-        );
-
-        final seeder = Seeder(FirestoreService());
-        await seeder.seedListings();
-
-        if (context.mounted) {
-          Navigator.pop(context); // Close loading dialog
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('✅ تم استيراد البيانات بنجاح!'),
-              backgroundColor: Colors.green,
-              duration: Duration(seconds: 3),
-            ),
-          );
-        }
-      } catch (e) {
-        if (context.mounted) {
-          Navigator.pop(context); // Close loading dialog
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('❌ حدث خطأ: $e'),
-              backgroundColor: Colors.red,
-              duration: const Duration(seconds: 5),
-            ),
-          );
-        }
-      }
-    }
-  }
-
-  Future<void> _handleClearData(BuildContext context) async {
-    final confirm = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('حذف البيانات'),
-        content: const Text(
-          'هل أنت متأكد من حذف جميع العقارات؟\nهذه العملية لا يمكن التراجع عنها!',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('إلغاء'),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red,
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('حذف'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirm == true && context.mounted) {
-      try {
-        showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => const Center(
-            child: CircularProgressIndicator(),
-          ),
-        );
-
-        final seeder = Seeder(FirestoreService());
-        await seeder.clearListings();
-
-        if (context.mounted) {
-          Navigator.pop(context); // Close loading dialog
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('✅ تم حذف جميع العقارات'),
-              backgroundColor: Colors.orange,
-              duration: Duration(seconds: 3),
-            ),
-          );
-        }
-      } catch (e) {
-        if (context.mounted) {
-          Navigator.pop(context); // Close loading dialog
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('❌ حدث خطأ: $e'),
-              backgroundColor: Colors.red,
-              duration: const Duration(seconds: 5),
-            ),
-          );
-        }
-      }
-    }
-  }
 
   Widget _buildAppInfo(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: DarYSpacing.lg),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: DarYSpacing.lg),
       child: Column(
         children: [
           Text(
-            'DarY - دار Y',
+            'DarY - داري',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: DarYAdvancedColors.primary,
             ),
           ),
-          const SizedBox(height: DarYSpacing.xs),
-          const Text(
+          SizedBox(height: DarYSpacing.xs),
+          Text(
             'الإصدار 1.0.0',
             style: TextStyle(
               fontSize: 14,
               color: DarYAdvancedColors.textSecondary,
             ),
           ),
-          const SizedBox(height: DarYSpacing.sm),
+          SizedBox(height: DarYSpacing.sm),
           Text(
             'منصة عقارية احترافية',
             style: TextStyle(

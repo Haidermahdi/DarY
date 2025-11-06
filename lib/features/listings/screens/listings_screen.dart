@@ -45,7 +45,7 @@ class ListingsScreen extends ConsumerWidget {
           final listings = snapshot.data ?? [];
 
           if (listings.isEmpty) {
-            return EmptyState(
+            return const EmptyState(
               message: 'لا توجد عقارات متاحة',
               icon: Icons.home_outlined,
             );

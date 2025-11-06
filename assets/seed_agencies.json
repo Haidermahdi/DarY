@@ -1,0 +1,257 @@
+[
+  {
+    "id": "agency_001",
+    "type": "agency",
+    "name_ar": "دار البصرة للعقار",
+    "name_en": "Basra Real Estate House",
+    "logo_url": "https://ui-avatars.com/api/?name=DB&background=1E8449&color=fff&size=200",
+    "banner_url": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200",
+    "city": "البصرة",
+    "phones": ["+9647801234567", "+9647801234568"],
+    "whatsapp": "+9647801234567",
+    "email": "info@basrahouse.iq",
+    "website": "www.basrahouse.iq",
+    "branches": [
+      {
+        "city": "البصرة",
+        "address": "شارع الكويت، منطقة العشار",
+        "phone": "+9647801234567"
+      },
+      {
+        "city": "البصرة",
+        "address": "حي الجمهورية، قرب البصرة مول",
+        "phone": "+9647801234568"
+      }
+    ],
+    "listings_count": 187,
+    "rating": 4.8,
+    "verified": true,
+    "keywords": ["دار", "البصرة", "عقار", "عشار"],
+    "created_at": 1705315200,
+    "updated_at": 1730815800
+  },
+  {
+    "id": "agency_002",
+    "type": "agent",
+    "name_ar": "علي الموسوي - وسيط عقاري",
+    "name_en": "Ali Al-Musawi - Real Estate Agent",
+    "logo_url": "https://ui-avatars.com/api/?name=AM&background=27AE60&color=fff&size=200",
+    "banner_url": null,
+    "city": "البصرة",
+    "phones": ["+9647701111111"],
+    "whatsapp": "+9647701111111",
+    "email": "ali.musawi@gmail.com",
+    "website": null,
+    "branches": [],
+    "listings_count": 52,
+    "rating": 4.6,
+    "verified": true,
+    "keywords": ["علي", "الموسوي", "البصرة", "وسيط"],
+    "created_at": 1710921600,
+    "updated_at": 1730719500
+  },
+  {
+    "id": "agency_003",
+    "type": "agency",
+    "name_ar": "شط العرب العقارية",
+    "name_en": "Shatt Al-Arab Real Estate",
+    "logo_url": "https://ui-avatars.com/api/?name=SA&background=2980B9&color=fff&size=200",
+    "banner_url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200",
+    "city": "البصرة",
+    "phones": ["+9647802223333"],
+    "whatsapp": "+9647802223333",
+    "email": "contact@shattalarab.iq",
+    "website": "www.shattalarab-realestate.iq",
+    "branches": [
+      {
+        "city": "البصرة",
+        "address": "المعقل، كورنيش شط العرب",
+        "phone": "+9647802223333"
+      },
+      {
+        "city": "البصرة",
+        "address": "حي الجزائر، شارع الرئيسي",
+        "phone": "+9647802223334"
+      },
+      {
+        "city": "البصرة",
+        "address": "الزبير، السوق المركزي",
+        "phone": "+9647802223335"
+      }
+    ],
+    "listings_count": 312,
+    "rating": 4.9,
+    "verified": true,
+    "keywords": ["شط", "العرب", "عقارية", "البصرة", "معقل"],
+    "created_at": 1699609800,
+    "updated_at": 1730819400
+  },
+  {
+    "id": "agency_004",
+    "type": "agent",
+    "name_ar": "زينب الجابري - وسيط عقاري",
+    "name_en": "Zainab Al-Jabri - Real Estate Agent",
+    "logo_url": "https://ui-avatars.com/api/?name=ZJ&background=8E44AD&color=fff&size=200",
+    "banner_url": null,
+    "city": "البصرة",
+    "phones": ["+9647702222222"],
+    "whatsapp": "+9647702222222",
+    "email": "zainab.jabri@outlook.com",
+    "website": null,
+    "branches": [],
+    "listings_count": 78,
+    "rating": 4.7,
+    "verified": true,
+    "keywords": ["زينب", "الجابري", "البصرة", "عقار"],
+    "created_at": 1707908400,
+    "updated_at": 1730633700
+  },
+  {
+    "id": "agency_005",
+    "type": "agency",
+    "name_ar": "الجنوب العقارية",
+    "name_en": "Al-Janoob Real Estate",
+    "logo_url": "https://ui-avatars.com/api/?name=AJ&background=E74C3C&color=fff&size=200",
+    "banner_url": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200",
+    "city": "البصرة",
+    "phones": ["+9647803334444"],
+    "whatsapp": "+9647803334444",
+    "email": "info@janoob.iq",
+    "website": "www.janoob-realestate.iq",
+    "branches": [
+      {
+        "city": "البصرة",
+        "address": "حي الفيحاء، شارع الرئيسي",
+        "phone": "+9647803334444"
+      },
+      {
+        "city": "البصرة",
+        "address": "أبو الخصيب، السوق الرئيسي",
+        "phone": "+9647803334445"
+      }
+    ],
+    "listings_count": 234,
+    "rating": 4.7,
+    "verified": true,
+    "keywords": ["الجنوب", "عقارية", "البصرة", "فيحاء"],
+    "created_at": 1691236800,
+    "updated_at": 1730737200
+  },
+  {
+    "id": "agency_006",
+    "type": "agent",
+    "name_ar": "حسن السعيد - وسيط عقاري",
+    "name_en": "Hassan Al-Saeed - Real Estate Agent",
+    "logo_url": "https://ui-avatars.com/api/?name=HS&background=16A085&color=fff&size=200",
+    "banner_url": null,
+    "city": "البصرة",
+    "phones": ["+9647703333333"],
+    "whatsapp": "+9647703333333",
+    "email": "hassan.saeed@hotmail.com",
+    "website": null,
+    "branches": [],
+    "listings_count": 64,
+    "rating": 4.5,
+    "verified": false,
+    "keywords": ["حسن", "السعيد", "البصرة", "جزائر"],
+    "created_at": 1716384600,
+    "updated_at": 1730548800
+  },
+  {
+    "id": "agency_007",
+    "type": "agency",
+    "name_ar": "الموانئ العقارية",
+    "name_en": "Al-Mawani Real Estate",
+    "logo_url": "https://ui-avatars.com/api/?name=MW&background=D35400&color=fff&size=200",
+    "banner_url": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200",
+    "city": "البصرة",
+    "phones": ["+9647804445555"],
+    "whatsapp": "+9647804445555",
+    "email": "info@mawani.iq",
+    "website": "www.mawani-estate.iq",
+    "branches": [
+      {
+        "city": "البصرة",
+        "address": "البصرة القديمة، شارع الوطن",
+        "phone": "+9647804445555"
+      }
+    ],
+    "listings_count": 156,
+    "rating": 4.6,
+    "verified": true,
+    "keywords": ["الموانئ", "البصرة", "عقارية"],
+    "created_at": 1706601300,
+    "updated_at": 1730808600
+  },
+  {
+    "id": "agency_008",
+    "type": "agent",
+    "name_ar": "فاطمة العبودي - وسيط عقاري",
+    "name_en": "Fatima Al-Aboodi - Real Estate Agent",
+    "logo_url": "https://ui-avatars.com/api/?name=FA&background=C0392B&color=fff&size=200",
+    "banner_url": null,
+    "city": "البصرة",
+    "phones": ["+9647704444444"],
+    "whatsapp": "+9647704444444",
+    "email": "fatima.aboodi@gmail.com",
+    "website": null,
+    "branches": [],
+    "listings_count": 45,
+    "rating": 4.8,
+    "verified": true,
+    "keywords": ["فاطمة", "العبودي", "البصرة"],
+    "created_at": 1718010000,
+    "updated_at": 1730462100
+  },
+  {
+    "id": "agency_009",
+    "type": "agent",
+    "name_ar": "أحمد الساعدي - وسيط عقاري",
+    "name_en": "Ahmed Al-Saadi - Real Estate Agent",
+    "logo_url": "https://ui-avatars.com/api/?name=AS&background=3498DB&color=fff&size=200",
+    "banner_url": null,
+    "city": "البصرة",
+    "phones": ["+9647705555555"],
+    "whatsapp": "+9647705555555",
+    "email": "ahmed.saadi@gmail.com",
+    "website": null,
+    "branches": [],
+    "listings_count": 92,
+    "rating": 4.6,
+    "verified": true,
+    "keywords": ["أحمد", "الساعدي", "البصرة", "زبير"],
+    "created_at": 1715270400,
+    "updated_at": 1730635200
+  },
+  {
+    "id": "agency_010",
+    "type": "agency",
+    "name_ar": "الزبير العقارية",
+    "name_en": "Al-Zubair Real Estate",
+    "logo_url": "https://ui-avatars.com/api/?name=ZR&background=9B59B6&color=fff&size=200",
+    "banner_url": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200",
+    "city": "البصرة",
+    "phones": ["+9647805556666"],
+    "whatsapp": "+9647805556666",
+    "email": "info@zubair-re.iq",
+    "website": "www.zubair-estate.iq",
+    "branches": [
+      {
+        "city": "البصرة",
+        "address": "الزبير، السوق المركزي",
+        "phone": "+9647805556666"
+      },
+      {
+        "city": "البصرة",
+        "address": "كرمة علي، الشارع الرئيسي",
+        "phone": "+9647805556667"
+      }
+    ],
+    "listings_count": 198,
+    "rating": 4.7,
+    "verified": true,
+    "keywords": ["الزبير", "عقارية", "البصرة", "كرمة"],
+    "created_at": 1708502400,
+    "updated_at": 1730721600
+  }
+]

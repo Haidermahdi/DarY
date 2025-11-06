@@ -204,7 +204,7 @@ class _SimilarPropertyCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.location_on_rounded,
                         size: 12,
                         color: DarYAdvancedColors.textSecondary,

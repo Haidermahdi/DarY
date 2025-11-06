@@ -1,5 +1,6 @@
 /// 🎯 Ad Configuration System
 /// Centralized control for advertising display modes
+library;
 
 enum AdMode {
   promoSlider, // Internal promotional slider

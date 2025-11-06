@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import '../l10n/app_localizations.dart';
 import '../app/advanced_theme.dart';
 
 /// 🧭 World-Class Bottom Navigation
@@ -17,10 +18,12 @@ class WorldClassBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final items = [
-      {'icon': Icons.home_rounded, 'tooltip': 'الرئيسية'},
-      {'icon': Icons.favorite_rounded, 'tooltip': 'المفضلة'},
-      {'icon': Icons.person_rounded, 'tooltip': 'الملف الشخصي'},
+      {'icon': Icons.home_rounded, 'tooltip': l10n.home},
+      {'icon': Icons.business_rounded, 'tooltip': l10n.tabAgencies},
+      {'icon': Icons.favorite_rounded, 'tooltip': l10n.favorites},
+      {'icon': Icons.person_rounded, 'tooltip': l10n.profile},
     ];
 
     return Container(

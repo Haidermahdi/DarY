@@ -35,7 +35,7 @@ class _EditListingScreenState extends ConsumerState<EditListingScreen> {
   ListingType? _selectedType;
   PropertyType? _selectedPropertyType;
   bool _furnished = false;
-  List<File> _newImages = [];
+  final List<File> _newImages = [];
   List<String> _existingImages = [];
   bool _isLoading = false;
   bool _isLoadingListing = true;
@@ -105,12 +105,10 @@ class _EditListingScreenState extends ConsumerState<EditListingScreen> {
 
   Future<void> _pickImages() async {
     final images = await _picker.pickMultiImage();
-    if (images != null) {
-      setState(() {
-        _newImages.addAll(images.map((file) => File(file.path)));
-      });
+    setState(() {
+      _newImages.addAll(images.map((file) => File(file.path)));
+    });
     }
-  }
 
   void _removeExistingImage(int index) {
     setState(() {

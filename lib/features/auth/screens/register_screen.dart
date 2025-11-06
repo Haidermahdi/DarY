@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:provider/provider.dart' as provider;
 import '../../../app/theme.dart';
 import '../../../app/advanced_theme.dart';
 import '../../../repositories/auth_repo.dart';
@@ -328,7 +326,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             width: 100,
             height: 100,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
+              gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
@@ -419,11 +417,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: DarYColors.primary, width: 2),
+          borderSide: const BorderSide(color: DarYColors.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: DarYColors.error, width: 1.5),
+          borderSide: const BorderSide(color: DarYColors.error, width: 1.5),
         ),
       ),
     );

@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/listing.dart';
 import '../services/firestore_service.dart';
 import '../services/storage_service.dart';
-import '../repositories/auth_repo.dart';
 
 class ListingsFilters {
   final String? city;
@@ -160,7 +159,7 @@ class ListingsRepo {
         .snapshots()
         .map((snapshot) {
       return snapshot.docs.map((doc) {
-        final data = doc.data() as Map<String, dynamic>;
+        final data = doc.data();
         return Listing.fromJson({...data, 'id': doc.id});
       }).toList();
     });

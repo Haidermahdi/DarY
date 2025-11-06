@@ -118,7 +118,7 @@ class PropertyService {
           .get();
 
       return snapshot.docs.map((doc) {
-        return Listing.fromJson({...doc.data()!, 'id': doc.id});
+        return Listing.fromJson({...doc.data(), 'id': doc.id});
       }).toList();
     } catch (e) {
       debugPrint('❌ Error getting properties by owner: $e');

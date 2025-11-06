@@ -42,6 +42,8 @@ class ListingCard extends StatelessWidget {
                         width: 140,
                         height: 140,
                         fit: BoxFit.cover,
+                        memCacheWidth: 280, // 2x for better quality
+                        memCacheHeight: 280,
                         placeholder: (context, url) => Container(
                           width: 140,
                           height: 140,

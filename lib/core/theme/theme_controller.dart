@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/di/injection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// 🎨 Theme Controller
@@ -8,7 +9,6 @@ class ThemeController extends ChangeNotifier {
   static const String _themeModeKey = 'theme_mode';
   
   ThemeMode _themeMode = ThemeMode.system;
-  late SharedPreferences _prefs;
   bool _isInitialized = false;
 
   ThemeMode get themeMode => _themeMode;
@@ -16,15 +16,23 @@ class ThemeController extends ChangeNotifier {
 
   /// Initialize theme controller and load saved theme
   Future<void> initialize() async {
-    _prefs = await SharedPreferences.getInstance();
-    await _loadThemeMode();
-    _isInitialized = true;
-    notifyListeners();
+    try {
+      // Use cached SharedPreferences from DI
+      final prefs = getIt<SharedPreferences>();
+      await _loadThemeMode(prefs);
+      _isInitialized = true;
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Error initializing theme: $e');
+      _themeMode = ThemeMode.system;
+      _isInitialized = true;
+      notifyListeners();
+    }
   }
 
   /// Load theme mode from storage
-  Future<void> _loadThemeMode() async {
-    final savedMode = _prefs.getString(_themeModeKey);
+  Future<void> _loadThemeMode(SharedPreferences prefs) async {
+    final savedMode = prefs.getString(_themeModeKey);
     if (savedMode != null) {
       _themeMode = _themeModeFromString(savedMode);
     }
@@ -35,7 +43,12 @@ class ThemeController extends ChangeNotifier {
     if (_themeMode == mode) return;
     
     _themeMode = mode;
-    await _prefs.setString(_themeModeKey, _themeModeToString(mode));
+    try {
+      final prefs = getIt<SharedPreferences>();
+      await prefs.setString(_themeModeKey, _themeModeToString(mode));
+    } catch (e) {
+      debugPrint('Error saving theme: $e');
+    }
     notifyListeners();
   }
 

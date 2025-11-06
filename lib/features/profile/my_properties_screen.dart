@@ -1,13 +1,11 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:intl/intl.dart';
 import '../../app/advanced_theme.dart';
 import '../../models/listing.dart';
-import '../../providers/auth_provider.dart';
 
 /// 🏠 My Properties Screen
 /// Owner's listings management with demo data fallback
@@ -85,7 +83,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.home_work_outlined,
                         size: 80,
                         color: DarYAdvancedColors.textTertiary,
@@ -99,7 +97,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                         ),
                       ),
                       const SizedBox(height: DarYSpacing.sm),
-                      Text(
+                      const Text(
                         'ابدأ بإضافة أول عقار لك',
                         style: TextStyle(
                           color: DarYAdvancedColors.textSecondary,
@@ -208,7 +206,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                   const SizedBox(height: DarYSpacing.xs),
                   Row(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.location_on_rounded,
                         size: 16,
                         color: DarYAdvancedColors.textSecondary,
@@ -216,7 +214,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                       const SizedBox(width: 4),
                       Text(
                         listing.city,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: DarYAdvancedColors.textSecondary,
                         ),
                       ),
@@ -236,7 +234,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                       ),
                       Row(
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.remove_red_eye_outlined,
                             size: 18,
                             color: DarYAdvancedColors.textSecondary,
@@ -244,7 +242,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                           const SizedBox(width: 4),
                           Text(
                             '${listing.viewCount}',
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: DarYAdvancedColors.textSecondary,
                             ),
                           ),

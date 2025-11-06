@@ -35,10 +35,7 @@ class AuthProvider extends ChangeNotifier {
     debugPrint('🔐 Initializing Auth...');
     
     try {
-      // Wait for Firebase to respond
-      await Future.delayed(const Duration(milliseconds: 500));
-
-      // Check if we have a current user
+      // Check if we have a current user immediately (no delay)
       final currentUser = _authService.currentUser;
       
       if (currentUser != null) {

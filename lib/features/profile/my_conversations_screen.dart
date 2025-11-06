@@ -42,13 +42,13 @@ class MyConversationsScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.error_outline,
                     size: 64,
                     color: DarYAdvancedColors.error,
                   ),
                   const SizedBox(height: DarYSpacing.lg),
-                  Text(
+                  const Text(
                     'حدث خطأ في تحميل المحادثات',
                     style: TextStyle(
                       fontSize: 16,
@@ -74,7 +74,7 @@ class MyConversationsScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.chat_bubble_outline_rounded,
                     size: 80,
                     color: DarYAdvancedColors.grey,

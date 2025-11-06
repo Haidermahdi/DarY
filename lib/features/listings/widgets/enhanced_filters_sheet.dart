@@ -288,7 +288,7 @@ class _EnhancedFiltersSheetState extends ConsumerState<EnhancedFiltersSheet> {
               labelText: 'عدد الغرف',
               border: OutlineInputBorder(),
             ),
-            value: _bedrooms,
+            initialValue: _bedrooms,
             items: [
               const DropdownMenuItem(value: null, child: Text('الكل')),
               ...List.generate(6, (i) => i + 1).map(
@@ -305,7 +305,7 @@ class _EnhancedFiltersSheetState extends ConsumerState<EnhancedFiltersSheet> {
               labelText: 'عدد الحمامات',
               border: OutlineInputBorder(),
             ),
-            value: _bathrooms,
+            initialValue: _bathrooms,
             items: [
               const DropdownMenuItem(value: null, child: Text('الكل')),
               ...List.generate(5, (i) => i + 1).map(

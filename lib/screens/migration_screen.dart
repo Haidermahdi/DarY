@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import '../services/firestore_migration_service.dart';
 import '../app/advanced_theme.dart';
@@ -55,6 +54,84 @@ class _MigrationScreenState extends State<MigrationScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('❌ خطأ في إنشاء الحسابات: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _seedAgencies({bool overwrite = false}) async {
+    setState(() {
+      _isRunning = true;
+      _status = 'جارٍ إضافة الشركات العقارية...';
+    });
+
+    try {
+      await _migrationService.seedAgencies(overwrite: overwrite);
+      
+      setState(() {
+        _status = 'تم إضافة الشركات بنجاح!';
+        _isRunning = false;
+      });
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('✅ تم إضافة الشركات العقارية بنجاح'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } catch (e) {
+      setState(() {
+        _status = 'خطأ: $e';
+        _isRunning = false;
+      });
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('❌ خطأ في إضافة الشركات: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _seedCompounds({bool overwrite = false}) async {
+    setState(() {
+      _isRunning = true;
+      _status = 'جارٍ إضافة المجمعات السكنية...';
+    });
+
+    try {
+      await _migrationService.seedCompounds(overwrite: overwrite);
+
+      setState(() {
+        _status = 'تم إضافة المجمعات بنجاح!';
+        _isRunning = false;
+      });
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('✅ تم إضافة المجمعات السكنية بنجاح'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } catch (e) {
+      setState(() {
+        _status = 'خطأ: $e';
+        _isRunning = false;
+      });
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('❌ خطأ في إضافة المجمعات: $e'),
             backgroundColor: Colors.red,
           ),
         );
@@ -172,6 +249,26 @@ class _MigrationScreenState extends State<MigrationScreen> {
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.all(DarYSpacing.md),
                 foregroundColor: DarYAdvancedColors.success,
+              ),
+            ),
+            const SizedBox(height: DarYSpacing.md),
+            OutlinedButton.icon(
+              onPressed: _isRunning ? null : () => _seedAgencies(overwrite: false),
+              icon: const Icon(Icons.business),
+              label: const Text('إضافة الشركات العقارية'),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.all(DarYSpacing.md),
+                foregroundColor: DarYAdvancedColors.info,
+              ),
+            ),
+            const SizedBox(height: DarYSpacing.md),
+            OutlinedButton.icon(
+              onPressed: _isRunning ? null : () => _seedCompounds(overwrite: false),
+              icon: const Icon(Icons.apartment),
+              label: const Text('إضافة المجمعات السكنية'),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.all(DarYSpacing.md),
+                foregroundColor: DarYAdvancedColors.accent,
               ),
             ),
             const Spacer(),

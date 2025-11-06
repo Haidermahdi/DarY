@@ -100,7 +100,7 @@ class OverviewScreen extends StatelessWidget {
               crossAxisCount: 4,
               crossAxisSpacing: 16,
               mainAxisSpacing: 16,
-              children: [
+              children: const [
                 _StatCard(
                   title: 'Users',
                   collection: 'users',

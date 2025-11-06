@@ -1,6 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import '../repositories/auth_repo.dart';
 
 class NotificationsService {
   final FirebaseMessaging _messaging = FirebaseMessaging.instance;
@@ -8,13 +7,13 @@ class NotificationsService {
       FlutterLocalNotificationsPlugin();
 
   Future<void> initialize() async {
-    final androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
-    final iosSettings = DarwinInitializationSettings(
+    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
       requestSoundPermission: true,
     );
-    final initSettings = InitializationSettings(
+    const initSettings = InitializationSettings(
       android: androidSettings,
       iOS: iosSettings,
     );
@@ -38,15 +37,15 @@ class NotificationsService {
   }
 
   Future<void> _handleForegroundMessage(RemoteMessage message) async {
-    final androidDetails = AndroidNotificationDetails(
+    const androidDetails = AndroidNotificationDetails(
       'chat_channel',
       'المحادثات',
       channelDescription: 'إشعارات الرسائل',
       importance: Importance.high,
       priority: Priority.high,
     );
-    final iosDetails = DarwinNotificationDetails();
-    final details = NotificationDetails(
+    const iosDetails = DarwinNotificationDetails();
+    const details = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );

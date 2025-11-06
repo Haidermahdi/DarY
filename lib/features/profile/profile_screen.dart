@@ -22,9 +22,9 @@ class ProfileScreen extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
 
     if (authProvider.isLoading) {
-      return Scaffold(
+      return const Scaffold(
         backgroundColor: DarYAdvancedColors.background,
-        body: const Center(child: CircularProgressIndicator()),
+        body: Center(child: CircularProgressIndicator()),
       );
     }
 
@@ -35,7 +35,7 @@ class ProfileScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
+              const Icon(
                 Icons.account_circle_outlined,
                 size: 100,
                 color: DarYAdvancedColors.textTertiary,
@@ -381,7 +381,7 @@ class ProfileScreen extends StatelessWidget {
           color: DarYAdvancedColors.textSecondary,
         ),
       ),
-      trailing: Icon(
+      trailing: const Icon(
         Icons.arrow_forward_ios,
         size: 16,
         color: DarYAdvancedColors.textTertiary,
@@ -429,7 +429,7 @@ class ProfileScreen extends StatelessWidget {
         onChanged: (value) {
           localeController.toggleLocale();
         },
-        activeColor: DarYAdvancedColors.primary,
+        activeThumbColor: DarYAdvancedColors.primary,
       ),
     );
   }
@@ -475,7 +475,7 @@ class ProfileScreen extends StatelessWidget {
             value ? ThemeMode.dark : ThemeMode.light,
           );
         },
-        activeColor: DarYAdvancedColors.primary,
+        activeThumbColor: DarYAdvancedColors.primary,
       ),
     );
   }

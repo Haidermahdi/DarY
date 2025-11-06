@@ -10,7 +10,7 @@ class PerformanceOptimizer {
   static Future<void> precacheCriticalImages(BuildContext context) async {
     try {
       // Preload placeholder images
-      final placeholderImage = const AssetImage('assets/branding/dary_logo.png');
+      const placeholderImage = AssetImage('assets/branding/dary_logo.png');
       await precacheImage(placeholderImage, context);
     } catch (e) {
       debugPrint('⚠️ Error precaching images: $e');

@@ -27,43 +27,43 @@ class _WorldClassSplashScreenState extends State<WorldClassSplashScreen>
   void initState() {
     super.initState();
     
-    // Gradient animation
+    // Subtle gradient animation (lighter for performance)
     _gradientController = AnimationController(
-      duration: const Duration(seconds: 3),
+      duration: const Duration(seconds: 5),
       vsync: this,
     )..repeat();
     
-    // Logo animation
+    // Faster logo animation for quicker launch
     _logoController = AnimationController(
-      duration: const Duration(milliseconds: 2000),
+      duration: const Duration(milliseconds: 1200),
       vsync: this,
     );
     
     _logoOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _logoController,
-        curve: const Interval(0.0, 0.4, curve: Curves.easeIn),
+        curve: const Interval(0.0, 0.5, curve: Curves.easeOut),
       ),
     );
     
-    _logoScale = Tween<double>(begin: 0.5, end: 1.0).animate(
+    _logoScale = Tween<double>(begin: 0.6, end: 1.0).animate(
       CurvedAnimation(
         parent: _logoController,
-        curve: const Interval(0.0, 0.6, curve: Curves.elasticOut),
+        curve: const Interval(0.0, 0.7, curve: Curves.easeOutCubic),
       ),
     );
     
     _textOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _logoController,
-        curve: const Interval(0.6, 1.0, curve: Curves.easeIn),
+        curve: const Interval(0.5, 1.0, curve: Curves.easeIn),
       ),
     );
     
     _logoController.forward();
     
-    // Navigate to login after 2.5 seconds
-    Future.delayed(const Duration(milliseconds: 2500), () {
+    // Faster navigation - reduced to 1.5 seconds for quicker app launch
+    Future.delayed(const Duration(milliseconds: 1500), () {
       if (mounted) {
         context.go('/auth/login');
       }
@@ -180,9 +180,9 @@ class _WorldClassSplashScreenState extends State<WorldClassSplashScreen>
 
   Widget _buildAnimatedLogo() {
     return TweenAnimationBuilder<double>(
-      duration: const Duration(milliseconds: 1500),
+      duration: const Duration(milliseconds: 1000),
       tween: Tween(begin: 0.0, end: 1.0),
-      curve: Curves.easeInOut,
+      curve: Curves.easeOutCubic,
       builder: (context, value, child) {
         return CustomPaint(
           size: const Size(120, 120),

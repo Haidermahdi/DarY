@@ -386,9 +386,9 @@ ThemeData get daryAdvancedLightTheme {
     ),
     
     // Bottom Sheet
-    bottomSheetTheme: BottomSheetThemeData(
+    bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: DarYAdvancedColors.surface,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(DarYRadius.xl),
         ),

@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import '../services/favorites_service.dart';
-import '../core/di/injection.dart';
 
 /// ❤️ Favorites Provider
 /// Manages favorites state across the app

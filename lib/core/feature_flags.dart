@@ -1,5 +1,6 @@
 /// 🚩 Feature Flags
 /// Control which features are enabled/disabled in the app
+library;
 
 class FeatureFlags {
   // Fully functional features ✅

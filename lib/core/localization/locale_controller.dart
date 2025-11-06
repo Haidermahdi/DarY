@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/di/injection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// 🌍 Locale Controller
@@ -17,11 +18,14 @@ class LocaleController extends ChangeNotifier {
   /// Load saved locale
   Future<void> _loadLocale() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
+      // Use cached SharedPreferences if available
+      final prefs = getIt<SharedPreferences>();
       final languageCode = prefs.getString('locale') ?? 'ar';
       _locale = Locale(languageCode);
       notifyListeners();
     } catch (e) {
+      // Fallback: use default locale
+      _locale = const Locale('ar');
       debugPrint('Error loading locale: $e');
     }
   }
@@ -34,7 +38,7 @@ class LocaleController extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs = getIt<SharedPreferences>();
       await prefs.setString('locale', newLocale.languageCode);
     } catch (e) {
       debugPrint('Error saving locale: $e');

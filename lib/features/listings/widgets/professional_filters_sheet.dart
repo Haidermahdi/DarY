@@ -336,7 +336,7 @@ class _ProfessionalFiltersSheetState
           children: [
             Text(
               '${_formatPrice(_minPrice)} د.ع',
-              style: TextStyle(
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: DarYColors.primary,
               ),
@@ -344,7 +344,7 @@ class _ProfessionalFiltersSheetState
             const Text('إلى'),
             Text(
               '${_formatPrice(_maxPrice)} د.ع',
-              style: TextStyle(
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: DarYColors.primary,
               ),
@@ -461,7 +461,7 @@ class _ProfessionalFiltersSheetState
         Expanded(
           child: TextField(
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'من',
               suffixText: 'م²',
             ),
@@ -476,7 +476,7 @@ class _ProfessionalFiltersSheetState
         Expanded(
           child: TextField(
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'إلى',
               suffixText: 'م²',
             ),

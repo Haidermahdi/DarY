@@ -62,8 +62,7 @@ import 'app_localizations_en.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,8 +82,7 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
     GlobalMaterialLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
@@ -757,10 +754,501 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bathroom'**
   String get bathroom;
+
+  /// No description provided for @agencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Real Estate Agencies'**
+  String get agencies;
+
+  /// No description provided for @tabAgencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Agencies'**
+  String get tabAgencies;
+
+  /// No description provided for @agency.
+  ///
+  /// In en, this message translates to:
+  /// **'Agency'**
+  String get agency;
+
+  /// No description provided for @agent.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent'**
+  String get agent;
+
+  /// No description provided for @searchAgencyPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for agency or agent...'**
+  String get searchAgencyPlaceholder;
+
+  /// No description provided for @allAgencies.
+  ///
+  /// In en, this message translates to:
+  /// **'All Agencies'**
+  String get allAgencies;
+
+  /// No description provided for @verifiedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Only'**
+  String get verifiedOnly;
+
+  /// No description provided for @agencyType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get agencyType;
+
+  /// No description provided for @agentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent'**
+  String get agentType;
+
+  /// No description provided for @listings.
+  ///
+  /// In en, this message translates to:
+  /// **'Listings'**
+  String get listings;
+
+  /// No description provided for @listingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Listings Count'**
+  String get listingsCount;
+
+  /// No description provided for @branches.
+  ///
+  /// In en, this message translates to:
+  /// **'Branches'**
+  String get branches;
+
+  /// No description provided for @branchesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Branches Count'**
+  String get branchesCount;
+
+  /// No description provided for @branch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get branch;
+
+  /// No description provided for @noBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'No branches'**
+  String get noBranches;
+
+  /// No description provided for @noAgencies.
+  ///
+  /// In en, this message translates to:
+  /// **'No agencies found'**
+  String get noAgencies;
+
+  /// No description provided for @tryChangingFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Try changing the filters'**
+  String get tryChangingFilters;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Filters'**
+  String get clearFilters;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @city.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get city;
+
+  /// No description provided for @allListings.
+  ///
+  /// In en, this message translates to:
+  /// **'All Listings'**
+  String get allListings;
+
+  /// No description provided for @propertyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Property Filters'**
+  String get propertyFilters;
+
+  /// No description provided for @listingType.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing Type'**
+  String get listingType;
+
+  /// No description provided for @agencyNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Agency not found'**
+  String get agencyNotFound;
+
+  /// No description provided for @noListingsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No properties posted yet'**
+  String get noListingsYet;
+
+  /// No description provided for @call.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get call;
+
+  /// No description provided for @website.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get website;
+
+  /// No description provided for @emailContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailContact;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rating;
+
+  /// No description provided for @results.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get results;
+
+  /// No description provided for @noPropertiesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No properties available'**
+  String get noPropertiesAvailable;
+
+  /// No description provided for @noPropertiesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find any properties right now\nTry searching or browsing other areas'**
+  String get noPropertiesMessage;
+
+  /// No description provided for @reload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get reload;
+
+  /// No description provided for @mapFeatureComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Map feature coming soon - Google Maps API Key required'**
+  String get mapFeatureComingSoon;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All'**
+  String get clearAll;
+
+  /// No description provided for @startAddingFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Start searching and adding properties to favorites'**
+  String get startAddingFavorites;
+
+  /// No description provided for @browseProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Properties'**
+  String get browseProperties;
+
+  /// No description provided for @removedFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favorites'**
+  String get removedFromFavorites;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @clearAllFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Favorites'**
+  String get clearAllFavorites;
+
+  /// No description provided for @clearAllFavoritesConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete all favorite properties?'**
+  String get clearAllFavoritesConfirm;
+
+  /// No description provided for @allFavoritesCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'All favorites cleared'**
+  String get allFavoritesCleared;
+
+  /// No description provided for @agenciesHubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Real Estate Companies'**
+  String get agenciesHubTitle;
+
+  /// No description provided for @agenciesHubSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what you want to explore'**
+  String get agenciesHubSubtitle;
+
+  /// No description provided for @brokersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Real Estate Brokers'**
+  String get brokersTitle;
+
+  /// No description provided for @brokersDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Licensed brokers and verified agents'**
+  String get brokersDescription;
+
+  /// No description provided for @compoundsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Residential Compounds'**
+  String get compoundsTitle;
+
+  /// No description provided for @compoundsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Integrated communities and new developments'**
+  String get compoundsDescription;
+
+  /// No description provided for @brokerFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Broker Filters'**
+  String get brokerFilters;
+
+  /// No description provided for @noBrokers.
+  ///
+  /// In en, this message translates to:
+  /// **'No brokers found'**
+  String get noBrokers;
+
+  /// No description provided for @compoundFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Compound Filters'**
+  String get compoundFilters;
+
+  /// No description provided for @cityBaghdad.
+  ///
+  /// In en, this message translates to:
+  /// **'Baghdad'**
+  String get cityBaghdad;
+
+  /// No description provided for @cityErbil.
+  ///
+  /// In en, this message translates to:
+  /// **'Erbil'**
+  String get cityErbil;
+
+  /// No description provided for @cityBasra.
+  ///
+  /// In en, this message translates to:
+  /// **'Basra'**
+  String get cityBasra;
+
+  /// No description provided for @cityAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All cities'**
+  String get cityAll;
+
+  /// No description provided for @any.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get any;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @statusUnderConstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Under Construction'**
+  String get statusUnderConstruction;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @compoundsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by compound, city, or developer...'**
+  String get compoundsSearchHint;
+
+  /// No description provided for @noCompounds.
+  ///
+  /// In en, this message translates to:
+  /// **'No compounds found'**
+  String get noCompounds;
+
+  /// No description provided for @cityUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown city'**
+  String get cityUnknown;
+
+  /// No description provided for @bedroomsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} - {max} BR'**
+  String bedroomsRange(Object max, Object min);
+
+  /// No description provided for @startingFromPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'From {price} {currency}'**
+  String startingFromPrice(Object currency, Object price);
+
+  /// No description provided for @compoundsDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compound Details'**
+  String get compoundsDetailsTitle;
+
+  /// No description provided for @startingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting Price'**
+  String get startingPrice;
+
+  /// No description provided for @deliveryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Date'**
+  String get deliveryDate;
+
+  /// No description provided for @noUnitsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No units available at the moment'**
+  String get noUnitsAvailable;
+
+  /// No description provided for @bedroomsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'BR'**
+  String get bedroomsShort;
+
+  /// No description provided for @bathroomsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'BA'**
+  String get bathroomsShort;
+
+  /// No description provided for @unitStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, available{Available} reserved{Reserved} sold{Sold} other{Status}}'**
+  String unitStatus(String status);
+
+  /// No description provided for @noPaymentPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment plans added yet'**
+  String get noPaymentPlans;
+
+  /// No description provided for @paymentPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan #{index}'**
+  String paymentPlanTitle(Object index);
+
+  /// No description provided for @downPaymentPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Down payment {percent}%'**
+  String downPaymentPercent(Object percent);
+
+  /// No description provided for @monthlyInstallmentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per month for {months} months'**
+  String monthlyInstallmentPlan(Object amount, Object months);
+
+  /// No description provided for @deliveryPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'On delivery {percent}%'**
+  String deliveryPayment(Object percent);
+
+  /// No description provided for @cashDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash discount {percent}%'**
+  String cashDiscount(Object percent);
+
+  /// No description provided for @compoundNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Compound not found'**
+  String get compoundNotFound;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @compoundUnitsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Units ({count})'**
+  String compoundUnitsTab(Object count);
+
+  /// No description provided for @compoundPaymentPlansTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Plans ({count})'**
+  String compoundPaymentPlansTab(Object count);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -769,25 +1257,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['ar', 'en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['ar', 'en'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'ar':
-      return AppLocalizationsAr();
-    case 'en':
-      return AppLocalizationsEn();
+    case 'ar': return AppLocalizationsAr();
+    case 'en': return AppLocalizationsEn();
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.'
+  );
 }

@@ -1,4 +1,5 @@
 /// 📢 Promotional Ad Model
+library;
 
 class PromoAd {
   final String id;

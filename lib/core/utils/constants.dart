@@ -1,5 +1,6 @@
 /// 🎯 App Constants
 /// Global constants used across the app
+library;
 
 class AppConstants {
   // App Info

@@ -97,7 +97,7 @@ class _AdPromoSliderState extends State<AdPromoSlider> {
                 height: AdConfig.promoSliderHeight,
                 viewportFraction: 1.0,
                 autoPlay: _promos.length > 1,
-                autoPlayInterval: Duration(milliseconds: AdConfig.autoSlideIntervalMs),
+                autoPlayInterval: const Duration(milliseconds: AdConfig.autoSlideIntervalMs),
                 autoPlayAnimationDuration: const Duration(milliseconds: 800),
                 autoPlayCurve: Curves.fastOutSlowIn,
                 enlargeCenterPage: false,
@@ -125,7 +125,7 @@ class _AdPromoSliderState extends State<AdPromoSlider> {
                         fit: BoxFit.cover,
                         placeholder: (context, url) => Container(
                           color: DarYAdvancedColors.surfaceVariant,
-                          child: Center(
+                          child: const Center(
                             child: CircularProgressIndicator(
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 DarYAdvancedColors.primary,
@@ -135,7 +135,7 @@ class _AdPromoSliderState extends State<AdPromoSlider> {
                         ),
                         errorWidget: (context, url, error) => Container(
                           color: DarYAdvancedColors.surfaceVariant,
-                          child: Icon(
+                          child: const Icon(
                             Icons.image_not_supported,
                             size: 48,
                             color: DarYAdvancedColors.textTertiary,
@@ -229,7 +229,7 @@ class _AdPromoSliderState extends State<AdPromoSlider> {
         color: DarYAdvancedColors.surfaceVariant,
         borderRadius: BorderRadius.circular(AdConfig.promoSliderBorderRadius),
       ),
-      child: Center(
+      child: const Center(
         child: CircularProgressIndicator(
           valueColor: AlwaysStoppedAnimation<Color>(
             DarYAdvancedColors.primary,

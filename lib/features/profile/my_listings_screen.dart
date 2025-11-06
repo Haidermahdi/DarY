@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../repositories/listings_repo.dart';
 import '../../repositories/auth_repo.dart';
-import '../listings/widgets/listing_card.dart';
 import '../../models/listing.dart';
 
 class MyListingsScreen extends ConsumerWidget {

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
+import '../l10n/app_localizations.dart';
 import '../app/advanced_theme.dart';
 import '../ads/ad_slot.dart';
 import '../models/listing.dart';
@@ -55,9 +56,14 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
 
   void _onScroll() {
     final offset = _scrollController.offset;
-    setState(() {
-      _appBarOpacity = (offset / 150).clamp(0.0, 1.0);
-    });
+    final newOpacity = (offset / 150).clamp(0.0, 1.0);
+    
+    // Only update if opacity changed significantly (reduce setState calls during scroll)
+    if ((newOpacity - _appBarOpacity).abs() > 0.05) {
+      setState(() {
+        _appBarOpacity = newOpacity;
+      });
+    }
   }
 
   Future<void> _loadListings() async {
@@ -255,7 +261,7 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
         opacity: _appBarOpacity,
         duration: const Duration(milliseconds: 200),
         child: const Text(
-          'دار Y',
+          'داري',
           style: TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -282,7 +288,8 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
   Widget _buildListView() {
     return CustomScrollView(
       controller: _scrollController,
-      physics: const BouncingScrollPhysics(),
+      physics: const ClampingScrollPhysics(), // Faster than BouncingScrollPhysics
+      cacheExtent: 500, // Cache more items for smoother scrolling
       slivers: [
         // Top Spacing
         SliverToBoxAdapter(
@@ -299,7 +306,7 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
               onTap: () => _openFilterSheet(),
               onChanged: _onSearchChanged,
             ),
-          ).animate().fadeIn(delay: 200.ms).slideY(begin: -0.2, end: 0),
+          ),
         ),
         
         // Ad Slot
@@ -318,10 +325,10 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
         else if (_listings.isEmpty)
           SliverFillRemaining(
             child: EmptyState(
-              title: 'لا توجد عقارات متاحة',
-              message: 'لم نتمكن من العثور على أي عقارات في الوقت الحالي\nجرب البحث أو تصفح المناطق الأخرى',
+              title: AppLocalizations.of(context)!.noPropertiesAvailable,
+              message: AppLocalizations.of(context)!.noPropertiesMessage,
               icon: Icons.home_work_outlined,
-              actionLabel: 'إعادة التحميل',
+              actionLabel: AppLocalizations.of(context)!.reload,
               onAction: _loadListings,
             ),
           )
@@ -332,15 +339,17 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
                   final listing = _filteredListings[index];
-                  return WorldClassPropertyCard(
-                    listing: listing,
-                    onTap: () => context.push('/listing/${listing.id}'),
-                  )
-                      .animate()
-                      .fadeIn(delay: (50 * (index % 5)).ms)
-                      .slideX(begin: -0.05, end: 0);
+                  return RepaintBoundary(
+                    key: ValueKey('listing_${listing.id}'),
+                    child: WorldClassPropertyCard(
+                      listing: listing,
+                      onTap: () => context.push('/listing/${listing.id}'),
+                    ),
+                  );
                 },
                 childCount: _filteredListings.length,
+                addAutomaticKeepAlives: false, // Better performance
+                addRepaintBoundaries: false, // Already using RepaintBoundary
               ),
             ),
           ),
@@ -370,6 +379,7 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
         reverse: true, // RTL
         padding: const EdgeInsets.symmetric(horizontal: DarYSpacing.md),
         itemCount: chips.length,
+        cacheExtent: 200, // Cache for smoother horizontal scrolling
         itemBuilder: (context, index) {
           final chip = chips[index];
           final value = chip['value'] as String?;
@@ -415,7 +425,7 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
           );
         },
       ),
-    ).animate().fadeIn(delay: 300.ms).slideX(begin: 0.2, end: 0);
+    );
   }
 
   Widget _buildToggleButton() {
@@ -445,20 +455,20 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
             );
           },
           borderRadius: BorderRadius.circular(DarYRadius.full),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
+          child: const Padding(
+            padding: EdgeInsets.symmetric(
               horizontal: DarYSpacing.md,
               vertical: DarYSpacing.sm,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Icons.map_rounded,
                   color: DarYAdvancedColors.primary,
                   size: 20,
                 ),
-                const SizedBox(width: DarYSpacing.xs),
+                SizedBox(width: DarYSpacing.xs),
                 Text(
                   'عرض على الخريطة (قريباً)',
                   style: TextStyle(
@@ -471,6 +481,6 @@ class _WorldClassHomeScreenState extends State<WorldClassHomeScreen>
           ),
         ),
       ),
-    ).animate().fadeIn(delay: 400.ms).scale();
+    );
   }
 }

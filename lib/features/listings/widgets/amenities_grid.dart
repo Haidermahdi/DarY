@@ -182,7 +182,7 @@ class AmenitiesGrid extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             amenity.label,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 11,
               color: DarYAdvancedColors.textDark,
               fontWeight: FontWeight.w600,

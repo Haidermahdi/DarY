@@ -5,7 +5,6 @@ import '../../app/advanced_theme.dart';
 import '../../providers/auth_provider.dart';
 import 'chat_service.dart';
 import 'models/message_model.dart';
-import 'models/conversation_model.dart';
 
 /// 💬 Chat Thread Screen
 /// Full messaging interface with composer
@@ -122,7 +121,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                 }
 
                 if (snapshot.hasError) {
-                  return Center(
+                  return const Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -131,15 +130,15 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                           size: 64,
                           color: DarYAdvancedColors.error,
                         ),
-                        const SizedBox(height: DarYSpacing.lg),
-                        const Text('حدث خطأ في تحميل الرسائل'),
+                        SizedBox(height: DarYSpacing.lg),
+                        Text('حدث خطأ في تحميل الرسائل'),
                       ],
                     ),
                   );
                 }
 
                 if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return Center(
+                  return const Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -148,16 +147,16 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                           size: 64,
                           color: DarYAdvancedColors.grey,
                         ),
-                        const SizedBox(height: DarYSpacing.lg),
-                        const Text(
+                        SizedBox(height: DarYSpacing.lg),
+                        Text(
                           'لا توجد رسائل بعد',
                           style: TextStyle(
                             fontSize: 16,
                             color: DarYAdvancedColors.textSecondary,
                           ),
                         ),
-                        const SizedBox(height: DarYSpacing.sm),
-                        const Text(
+                        SizedBox(height: DarYSpacing.sm),
+                        Text(
                           'ابدأ المحادثة الآن',
                           style: TextStyle(
                             fontSize: 14,
@@ -295,7 +294,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
             ),
             const SizedBox(width: DarYSpacing.sm),
             Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: DarYAdvancedColors.primary,
                 shape: BoxShape.circle,
               ),
@@ -341,7 +340,7 @@ class _MessageBubble extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           if (!isMe) ...[
-            CircleAvatar(
+            const CircleAvatar(
               radius: 16,
               backgroundColor: DarYAdvancedColors.greyLight,
               child: Icon(
@@ -407,7 +406,7 @@ class _MessageBubble extends StatelessWidget {
             CircleAvatar(
               radius: 16,
               backgroundColor: DarYAdvancedColors.primary.withOpacity(0.2),
-              child: Icon(
+              child: const Icon(
                 Icons.person,
                 size: 18,
                 color: DarYAdvancedColors.primary,

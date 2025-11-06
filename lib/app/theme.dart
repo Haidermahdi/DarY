@@ -307,9 +307,9 @@ ThemeData get daryLightTheme {
     ),
     
     // Bottom Sheet Theme
-    bottomSheetTheme: BottomSheetThemeData(
+    bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: DarYColors.surfaceLight,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       elevation: 8,
@@ -596,9 +596,9 @@ ThemeData get daryDarkTheme {
     ),
     
     // Bottom Sheet Theme
-    bottomSheetTheme: BottomSheetThemeData(
+    bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: DarYColors.surfaceDark,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       elevation: 8,

@@ -1,7 +1,7 @@
-import 'package:flutter/foundation.dart';
 
 /// 🖼️ Image Helper
 /// Utilities for image optimization and thumbnail generation
+library;
 
 class ImageHelper {
   /// Generate thumbnail URL from full image URL

@@ -67,8 +67,8 @@ class _ProfessionalLoginScreenState
         // Phone login - TODO: implement Firebase phone auth
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('تسجيل الدخول بالهاتف قيد التطوير'),
+            const SnackBar(
+              content: Text('تسجيل الدخول بالهاتف قيد التطوير'),
               backgroundColor: DarYColors.info,
             ),
           );
@@ -135,7 +135,7 @@ class _ProfessionalLoginScreenState
           child: CustomScrollView(
             slivers: [
               // App Bar - removed skip button
-              SliverAppBar(
+              const SliverAppBar(
                 floating: true,
                 backgroundColor: Colors.transparent,
                 elevation: 0,
@@ -235,7 +235,7 @@ class _ProfessionalLoginScreenState
             width: 100,
             height: 100,
             decoration: BoxDecoration(
-              gradient: LinearGradient(
+              gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
@@ -463,7 +463,7 @@ class _ProfessionalLoginScreenState
           ),
           child: Row(
             children: [
-              Icon(Icons.info_outline, color: DarYColors.warning, size: 20),
+              const Icon(Icons.info_outline, color: DarYColors.warning, size: 20),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -513,11 +513,11 @@ class _ProfessionalLoginScreenState
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: DarYColors.primary, width: 2),
+          borderSide: const BorderSide(color: DarYColors.primary, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: DarYColors.error, width: 1.5),
+          borderSide: const BorderSide(color: DarYColors.error, width: 1.5),
         ),
       ),
     );

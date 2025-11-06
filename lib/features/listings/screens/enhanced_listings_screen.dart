@@ -68,7 +68,7 @@ class _EnhancedListingsScreenState extends ConsumerState<EnhancedListingsScreen>
                 final listings = snapshot.data ?? [];
 
                 if (listings.isEmpty) {
-                  return EmptyState(
+                  return const EmptyState(
                     message: 'لا توجد عقارات متاحة',
                     icon: Icons.home_outlined,
                   );
@@ -236,11 +236,16 @@ class _EnhancedListingsScreenState extends ConsumerState<EnhancedListingsScreen>
   Widget _buildListView(List<Listing> listings) {
     return ListView.builder(
       padding: const EdgeInsets.symmetric(vertical: 8),
+      physics: const ClampingScrollPhysics(), // Faster scrolling
+      cacheExtent: 500, // Cache more for smoother scrolling
       itemCount: listings.length,
       itemBuilder: (context, index) {
-        return EnhancedListingCard(
-          listing: listings[index],
-          onTap: () => context.push('/listing/${listings[index].id}'),
+        return RepaintBoundary(
+          key: ValueKey('listing_${listings[index].id}'),
+          child: EnhancedListingCard(
+            listing: listings[index],
+            onTap: () => context.push('/listing/${listings[index].id}'),
+          ),
         );
       },
     );

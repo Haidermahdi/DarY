@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:go_router/go_router.dart';
 import '../../../models/thread.dart';
 import '../../../models/message.dart';
 import '../../../repositories/chat_repo.dart';
@@ -24,7 +23,7 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final ImagePicker _picker = ImagePicker();
-  List<File> _attachments = [];
+  final List<File> _attachments = [];
 
   @override
   void dispose() {
@@ -35,12 +34,10 @@ class _ThreadScreenState extends ConsumerState<ThreadScreen> {
 
   Future<void> _pickImages() async {
     final images = await _picker.pickMultiImage();
-    if (images != null) {
-      setState(() {
-        _attachments.addAll(images.map((file) => File(file.path)));
-      });
+    setState(() {
+      _attachments.addAll(images.map((file) => File(file.path)));
+    });
     }
-  }
 
   Future<void> _sendMessage() async {
     if (_messageController.text.trim().isEmpty && _attachments.isEmpty) return;

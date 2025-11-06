@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../../app/theme.dart';
 import '../../../repositories/listings_repo.dart';
@@ -10,7 +9,6 @@ import '../../../models/listing.dart';
 import '../widgets/professional_listing_card.dart';
 import '../widgets/professional_filters_sheet.dart';
 import '../screens/listings_screen.dart';
-import '../../common/empty_state.dart';
 
 enum ViewMode { list, map }
 
@@ -146,14 +144,14 @@ class _ProfessionalListingsScreenState
                   hintStyle: theme.textTheme.bodyMedium?.copyWith(
                     color: DarYColors.grey,
                   ),
-                  prefixIcon: Icon(
+                  prefixIcon: const Icon(
                     Icons.search_rounded,
                     color: DarYColors.primary,
                     size: 24,
                   ),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
-                          icon: Icon(
+                          icon: const Icon(
                             Icons.clear_rounded,
                             color: DarYColors.grey,
                           ),
@@ -326,28 +324,21 @@ class _ProfessionalListingsScreenState
 
   // 📋 List View
   Widget _buildListView(List<Listing> listings, ThemeData theme) {
-    return AnimationLimiter(
-      child: ListView.builder(
-        padding: const EdgeInsets.only(top: 8, bottom: 80),
-        itemCount: listings.length,
-        itemBuilder: (context, index) {
-          return AnimationConfiguration.staggeredList(
-            position: index,
-            duration: const Duration(milliseconds: 375),
-            child: SlideAnimation(
-              verticalOffset: 50.0,
-              child: FadeInAnimation(
-                child: ProfessionalListingCard(
-                  listing: listings[index],
-                  onTap: () {
-                    context.push('/listing/${listings[index].id}');
-                  },
-                ),
-              ),
-            ),
-          );
-        },
-      ),
+    return ListView.builder(
+      padding: const EdgeInsets.only(top: 8, bottom: 80),
+      cacheExtent: 500, // Cache more for smoother scrolling
+      itemCount: listings.length,
+      itemBuilder: (context, index) {
+        return RepaintBoundary(
+          key: ValueKey('listing_${listings[index].id}'),
+          child: ProfessionalListingCard(
+            listing: listings[index],
+            onTap: () {
+              context.push('/listing/${listings[index].id}');
+            },
+          ),
+        );
+      },
     );
   }
 
@@ -400,7 +391,7 @@ class _ProfessionalListingsScreenState
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircularProgressIndicator(
+          const CircularProgressIndicator(
             valueColor: AlwaysStoppedAnimation<Color>(DarYColors.primary),
           ),
           const SizedBox(height: 16),
@@ -421,7 +412,7 @@ class _ProfessionalListingsScreenState
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
+          const Icon(
             Icons.error_outline_rounded,
             size: 64,
             color: DarYColors.error,
@@ -457,7 +448,7 @@ class _ProfessionalListingsScreenState
               color: DarYColors.greyLight,
               borderRadius: BorderRadius.circular(60),
             ),
-            child: Icon(
+            child: const Icon(
               Icons.home_work_outlined,
               size: 64,
               color: DarYColors.grey,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:provider/provider.dart' as provider;
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -9,19 +8,16 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/advanced_theme.dart';
-import '../../../app/demo_user.dart';
 import '../../../models/listing.dart';
 import '../../../data/property_repository.dart';
 import '../../../repositories/listings_repo.dart';
 import '../../../features/chat/chat_service.dart';
 import '../../../providers/auth_provider.dart' as auth;
 import '../../../providers/favorites_provider.dart';
-import '../../common/empty_state.dart';
 import '../widgets/amenities_grid.dart';
 import '../widgets/similar_properties_list.dart';
 import '../../../core/utils/image_helper.dart';
 import '../../../services/firestore_service.dart';
-import 'package:intl/intl.dart';
 
 class ProfessionalListingDetailsScreen extends ConsumerStatefulWidget {
   final String listingId;
@@ -180,7 +176,7 @@ class _ProfessionalListingDetailsScreenState
         child: CircleAvatar(
           backgroundColor: Colors.white,
           child: IconButton(
-            icon: Icon(Icons.arrow_back, color: DarYAdvancedColors.primary, size: 20),
+            icon: const Icon(Icons.arrow_back, color: DarYAdvancedColors.primary, size: 20),
             onPressed: () => context.pop(),
           ),
         ),
@@ -191,7 +187,7 @@ class _ProfessionalListingDetailsScreenState
           child: CircleAvatar(
             backgroundColor: Colors.white,
             child: IconButton(
-              icon: Icon(
+              icon: const Icon(
                 Icons.share_rounded,
                 color: DarYAdvancedColors.primary,
                 size: 20,
@@ -271,7 +267,7 @@ class _ProfessionalListingDetailsScreenState
                       fit: BoxFit.cover,
                       placeholder: (context, url) => Container(
                         color: DarYAdvancedColors.greyLight,
-                        child: Center(
+                        child: const Center(
                           child: CircularProgressIndicator(
                             valueColor:
                                 AlwaysStoppedAnimation<Color>(DarYAdvancedColors.primary),
@@ -280,7 +276,7 @@ class _ProfessionalListingDetailsScreenState
                       ),
                       errorWidget: (context, url, error) => Container(
                         color: DarYAdvancedColors.greyLight,
-                        child: Icon(
+                        child: const Icon(
                           Icons.image_not_supported,
                           size: 64,
                           color: DarYAdvancedColors.grey,
@@ -293,7 +289,7 @@ class _ProfessionalListingDetailsScreenState
             else
               Container(
                 color: DarYAdvancedColors.greyLight,
-                child: Icon(
+                child: const Icon(
                   Icons.home_work_outlined,
                   size: 100,
                   color: DarYAdvancedColors.grey,
@@ -335,7 +331,7 @@ class _ProfessionalListingDetailsScreenState
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.photo_library_rounded,
                         size: 16,
                         color: Colors.white,
@@ -532,7 +528,7 @@ class _ProfessionalListingDetailsScreenState
             const SizedBox(height: 16),
             Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.location_on_rounded,
                   color: DarYAdvancedColors.primary,
                   size: 20,
@@ -551,7 +547,7 @@ class _ProfessionalListingDetailsScreenState
             const SizedBox(height: 12),
             Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.remove_red_eye_rounded,
                   color: DarYAdvancedColors.textGrey,
                   size: 18,
@@ -728,11 +724,11 @@ class _ProfessionalListingDetailsScreenState
                 return Chip(
                   label: Text(amenity),
                   backgroundColor: DarYAdvancedColors.primary.withOpacity(0.1),
-                  labelStyle: TextStyle(
+                  labelStyle: const TextStyle(
                     color: DarYAdvancedColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
-                  avatar: Icon(
+                  avatar: const Icon(
                     Icons.check_circle_rounded,
                     size: 16,
                     color: DarYAdvancedColors.primary,
@@ -805,7 +801,7 @@ class _ProfessionalListingDetailsScreenState
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.location_off_rounded,
               size: 64,
               color: DarYAdvancedColors.grey,
@@ -846,7 +842,7 @@ class _ProfessionalListingDetailsScreenState
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.map_rounded,
                               size: 64,
                               color: DarYAdvancedColors.grey,
@@ -929,7 +925,7 @@ class _ProfessionalListingDetailsScreenState
                 CircleAvatar(
                   radius: 40,
                   backgroundColor: DarYAdvancedColors.primary.withOpacity(0.1),
-                  child: Icon(
+                  child: const Icon(
                     Icons.person_rounded,
                     size: 40,
                     color: DarYAdvancedColors.primary,
@@ -1034,7 +1030,7 @@ class _ProfessionalListingDetailsScreenState
   }
 
   Widget _buildLoadingState(ThemeData theme) {
-    return Center(
+    return const Center(
       child: CircularProgressIndicator(
         valueColor: AlwaysStoppedAnimation<Color>(DarYAdvancedColors.primary),
       ),
@@ -1046,7 +1042,7 @@ class _ProfessionalListingDetailsScreenState
       appBar: AppBar(
         title: const Text('تفاصيل العقار'),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: DarYAdvancedColors.primary),
+          icon: const Icon(Icons.arrow_back, color: DarYAdvancedColors.primary),
           onPressed: () => context.pop(),
         ),
       ),
@@ -1056,7 +1052,7 @@ class _ProfessionalListingDetailsScreenState
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
+              const Icon(
                 Icons.error_outline_rounded,
                 size: 80,
                 color: DarYAdvancedColors.error,

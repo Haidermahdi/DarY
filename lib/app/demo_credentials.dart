@@ -1,5 +1,6 @@
 /// 🔐 بيانات افتراضية للاختبار
 /// Demo Credentials for Testing
+library;
 
 class DemoCredentials {
   // بيانات المستخدمين الافتراضيين
