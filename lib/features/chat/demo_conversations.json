@@ -1,0 +1,39 @@
+[
+  {
+    "id": "conv_001",
+    "property_id": "prop_001",
+    "property_title": "شقة عصرية في العشار",
+    "property_image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400",
+    "owner_name": "أحمد الحسيني",
+    "owner_avatar": "https://i.pravatar.cc/150?img=12",
+    "last_message": "متى يمكنني زيارة الشقة؟",
+    "last_message_time": "2025-01-03T14:30:00",
+    "unread_count": 2,
+    "is_online": true
+  },
+  {
+    "id": "conv_002",
+    "property_id": "prop_005",
+    "property_title": "بيت واسع في الجبيلة",
+    "property_image": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400",
+    "owner_name": "فاطمة العلي",
+    "owner_avatar": "https://i.pravatar.cc/150?img=47",
+    "last_message": "البيت متاح للمعاينة غداً",
+    "last_message_time": "2025-01-03T12:15:00",
+    "unread_count": 0,
+    "is_online": false
+  },
+  {
+    "id": "conv_003",
+    "property_id": "prop_010",
+    "property_title": "محل تجاري في المعقل",
+    "property_image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400",
+    "owner_name": "محمد الجبوري",
+    "owner_avatar": "https://i.pravatar.cc/150?img=33",
+    "last_message": "السعر قابل للتفاوض",
+    "last_message_time": "2025-01-02T18:45:00",
+    "unread_count": 1,
+    "is_online": true
+  }
+]
+

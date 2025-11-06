@@ -1,0 +1,27 @@
+[
+  {
+    "id": "promo_001",
+    "title": "عرض خاص - خصم 20% على رسوم الإعلان",
+    "imageUrl": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&h=400&fit=crop",
+    "targetUrl": "https://dary.app/offers/special-discount",
+    "active": true,
+    "priority": 1
+  },
+  {
+    "id": "promo_002",
+    "title": "عقارات فاخرة جديدة في العشار",
+    "imageUrl": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&h=400&fit=crop",
+    "targetUrl": "https://dary.app/featured/luxury-ashar",
+    "active": true,
+    "priority": 2
+  },
+  {
+    "id": "promo_003",
+    "title": "اشترك الآن واحصل على شهر مجاني",
+    "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&h=400&fit=crop",
+    "targetUrl": "https://dary.app/subscribe/premium",
+    "active": true,
+    "priority": 3
+  }
+]
+

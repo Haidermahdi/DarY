@@ -1,0 +1,42 @@
+[
+  {
+    "id": "conv_001",
+    "participants": ["demo-user-001", "owner_001"],
+    "property_id": "prop_001",
+    "property_title": "شقة فاخرة في العشار",
+    "property_image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800",
+    "last_message": "مرحباً، هل العقار لا يزال متاحاً؟",
+    "last_ts": "2024-11-03T10:30:00Z",
+    "other_user_name": "أحمد الحسيني",
+    "other_user_photo": null,
+    "unread_count": 2,
+    "is_online": true
+  },
+  {
+    "id": "conv_002",
+    "participants": ["demo-user-001", "owner_002"],
+    "property_id": "prop_005",
+    "property_title": "بيت عائلي في الجبيلة",
+    "property_image": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+    "last_message": "شكراً على الاستفسار",
+    "last_ts": "2024-11-02T15:45:00Z",
+    "other_user_name": "فاطمة العلي",
+    "other_user_photo": null,
+    "unread_count": 0,
+    "is_online": false
+  },
+  {
+    "id": "conv_003",
+    "participants": ["demo-user-001", "owner_003"],
+    "property_id": "prop_010",
+    "property_title": "أرض استثمارية في التويسة",
+    "property_image": "https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=800",
+    "last_message": "متى يمكنني زيارة الموقع؟",
+    "last_ts": "2024-11-01T09:20:00Z",
+    "other_user_name": "محمد الجبوري",
+    "other_user_photo": null,
+    "unread_count": 1,
+    "is_online": false
+  }
+]
+
